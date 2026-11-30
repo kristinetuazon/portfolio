@@ -29,10 +29,47 @@ const SwipeVisual = () => (
   </svg>
 );
 
+/** A card-file box with colored day tabs, and a plant growing beside it. */
+const GardenVisual = () => (
+  <svg viewBox="0 0 220 140" className="hv-svg">
+    {/* index cards standing in the box, with colored tabs */}
+    {["#f2a7b6", "#a3c46f", "#7aa2d6", "#f6c177"].map((c, i) => (
+      <g key={c} transform={`translate(${36 + i * 6} ${30 + i * 7})`}>
+        <rect width="84" height="56" rx="3" fill="#fff" stroke="#d8ccb6" />
+        <rect x={8 + i * 16} y="-7" width="18" height="9" rx="2" fill={c} />
+        <rect x="10" y="16" width="50" height="3" rx="1.5" fill="#e2d6c2" />
+        <rect x="10" y="24" width="38" height="3" rx="1.5" fill="#e2d6c2" />
+      </g>
+    ))}
+    {/* the box */}
+    <path d="M28 80h112l-6 42H34z" fill="#c88e95" />
+    <rect x="26" y="76" width="116" height="8" rx="3" fill="#b07880" />
+    <rect x="74" y="96" width="20" height="8" rx="2" fill="#f6c177" opacity=".9" />
+    {/* the plant */}
+    <path d="M168 122h32l-4 -24h-24z" fill="#dd8e58" />
+    <rect x="165" y="94" width="38" height="6" rx="2" fill="#c2753f" />
+    <path
+      className="pv-stem"
+      d="M184 94c0-14 0-24 2-34"
+      stroke="#5b7a33"
+      strokeWidth="2.5"
+      fill="none"
+      strokeLinecap="round"
+    />
+    <path d="M185 74c-10-2-16-8-16-14 8 0 14 6 16 14z" fill="#a3c46f" />
+    <path d="M186 66c8-4 16-4 20 0-6 6-14 6-20 0z" fill="#9acd32" />
+    <circle cx="186" cy="56" r="6" fill="#f2a7b6" />
+    <circle cx="186" cy="56" r="2.4" fill="#f6c177" />
+    {/* a drop of water */}
+    <path d="M200 40c-4 6-4 9 0 10 4-1 4-4 0-10z" fill="#7aa2d6" />
+  </svg>
+);
+
 const VISUALS: Record<NonNullable<Project["visual"]>, () => React.ReactNode> = {
   swipe: () => <SwipeVisual />,
   site: () => <NowVisual />,
   tests: () => <QaVisual />,
+  garden: () => <GardenVisual />,
 };
 
 /**

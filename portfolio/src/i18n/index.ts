@@ -283,7 +283,7 @@ const en = {
     screenshot: (title: string) => `${title} screenshot`,
     metaTitle: "Projects · kristineCodes;",
     metaDescription:
-      "Projects by Kristine Tuazon, software engineer in Yokohama: Minimize v2, this website, and Tokyo Noire.",
+      "Projects by Kristine Tuazon, software engineer in Yokohama: Garden of Home, Minimize v2, this website, and Tokyo Noire.",
   },
   theme: { toLight: "Switch to the light theme", toDark: "Switch to the dark theme" },
   contact: {
@@ -589,7 +589,7 @@ const ja: Dict = {
     screenshot: (title: string) => `${title}のスクリーンショット`,
     metaTitle: "作品 · kristineCodes;",
     metaDescription:
-      "横浜のソフトウェアエンジニア、Kristine Tuazonの作品：Minimize v2、このウェブサイト、Tokyo Noire。",
+      "横浜のソフトウェアエンジニア、Kristine Tuazonの作品：Garden of Home、Minimize v2、このウェブサイト、Tokyo Noire。",
   },
   theme: { toLight: "昼のテーマにする", toDark: "夜のテーマにする" },
   contact: {

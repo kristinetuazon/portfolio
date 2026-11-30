@@ -39,11 +39,13 @@ const ProjectsSection = () => {
       <p className="mt-3 max-w-md text-center font-bodyThinItalic text-white">{t.projects.sub}</p>
 
       <ul className="pj-grid mt-14 grid w-full max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p) => (
-          <li key={p.id}>
-            <ProjectCard project={p} />
-          </li>
-        ))}
+        {projects
+          .filter((p) => p.home)
+          .map((p) => (
+            <li key={p.id}>
+              <ProjectCard project={p} />
+            </li>
+          ))}
       </ul>
 
       <Link
