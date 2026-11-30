@@ -23,8 +23,9 @@ Projects Page Lists Every Project With Its Links
     Click    \#projects a[href="/projects"]
     Get Url    ==    ${BASE_URL}/projects
     Text Should Contain    h1    projects;
-    Get Element Count    .pj-card    ==    3
+    Get Element Count    .pj-card    ==    4
     Get Attribute    \#minimize-v2 a    href    ==    https://minimize-v2.vercel.app/
+    Get Attribute    \#garden-of-home a    href    ==    https://garden-of-home-app.vercel.app/
     Get Attribute    \#tokyonoire a >> nth=0    href    ==    https://tokyonoire.com/
     Get Element Count    \#tokyonoire a    ==    3
 

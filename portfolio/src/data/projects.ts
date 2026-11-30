@@ -19,7 +19,7 @@ export type Project = {
   links: ProjectLink[];
   /** Shown when there's no public link (work projects). */
   note?: { en: string; ja: string };
-  visual?: "swipe" | "site" | "tests";
+  visual?: "swipe" | "site" | "tests" | "garden";
   /** A screenshot to show instead of a drawing. */
   image?: StaticImageData;
   /** Card accent, from the dango palette. */
@@ -28,6 +28,22 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "garden-of-home",
+    title: "Garden of Home",
+    summary: {
+      en: "An index-card chore system for your phone, where a little garden grows as you take care of your home.",
+      ja: "スマホで使う、インデックスカード式の家事管理アプリ。おうちのお世話をするたびに、小さな庭が育っていきます。",
+    },
+    details: {
+      en: "Every job lives on an index card, filed behind the day it's next due (the card file method from Sidetracked Home Executives). Nothing is ever “overdue”: a missed card simply waits for you. Every finished card waters the plant you're growing, with 19 kinds to collect. The storybook garden is drawn in three.js with a custom watercolour shader, every plant and pot built in code with no image files, and GSAP animates the card flips and camera. Everything stays on your phone, and it installs as an offline app.",
+      ja: "家事は1枚ずつインデックスカードになり、次にやる日の仕切りの後ろにファイルされます（『Sidetracked Home Executives』のカードファイル法）。「期限切れ」はなく、できなかったカードはそのまま待っていてくれます。カードを終えるたびに育てている植物に水があげられ、集められる植物は19種類。絵本のような庭はthree.jsと自作の水彩シェーダーで描き、植物や鉢はすべてコードで作っていて画像ファイルはゼロ。カードをめくる動きやカメラの移動はGSAPです。データはすべてスマホの中に保存され、オフラインでも使えるアプリとしてインストールできます。",
+    },
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "three.js", "GSAP", "PWA"],
+    links: [{ kind: "live", href: "https://garden-of-home-app.vercel.app/" }],
+    visual: "garden",
+    color: "#a3c46f",
+  },
+  {
     id: "minimize-v2",
     title: "Minimize v2",
     summary: {
@@ -35,13 +51,13 @@ export const projects: Project[] = [
       ja: "Tinder風にスワイプして、持ち物を残すか手放すか決めていく断捨離アプリ。",
     },
     details: {
-      en: "The second version of Minimize, my decluttering app. Each of your things comes up as a card: swipe to keep it or let it go.",
-      ja: "断捨離アプリMinimizeの第2版。持ち物が1枚ずつカードで表示され、スワイプで残すか手放すかを決めていきます。",
+      en: "The second version of Minimize, my decluttering app: snap your things with the camera, then swipe each card to keep it or let it go. Built with Next.js, React and TypeScript, with hand-drawn SVG artwork, GSAP and Motion for the animations, and a day/night switch. Everything stays on your device, with no accounts or server, and it installs as an offline app. 74 Playwright end-to-end tests run on desktop, mobile and reduced motion.",
+      ja: "断捨離アプリMinimizeの第2版。持ち物をカメラで撮って、1枚ずつスワイプで残すか手放すかを決めていきます。Next.js、React、TypeScriptで制作し、手描きのSVGイラスト、GSAPとMotionのアニメーション、昼と夜の切り替え付き。データはすべて端末の中に保存され、アカウントもサーバーもなし。オフラインで使えるアプリとしてインストールできます。PlaywrightのE2Eテスト74件を、デスクトップ・モバイル・動きを減らす設定で実行しています。",
     },
-    tags: [],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP", "Motion", "Playwright", "PWA"],
     links: [{ kind: "live", href: "https://minimize-v2.vercel.app/" }],
     visual: "swipe",
-    color: "#a3c46f",
+    color: "#7aa2d6",
   },
   {
     id: "kristinecodes",
