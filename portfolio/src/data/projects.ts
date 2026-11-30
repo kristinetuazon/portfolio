@@ -1,5 +1,8 @@
 import type { StaticImageData } from "next/image";
 import tokyoNoire from "../../public/TokyoNoire/TokyoNoire1.jpeg";
+import studyHero from "../../public/StudyHero/StudyHero1.jpg";
+import costOfLiving from "../../public/CostOfLiving/Cost_of_Living1.jpg";
+import minimizeV1 from "../../public/Minimize/Minimize1.jpeg";
 
 /**
  * Projects, shown as cards on the home page and in full on /projects.
@@ -24,6 +27,8 @@ export type Project = {
   image?: StaticImageData;
   /** Card accent, from the dango palette. */
   color: string;
+  /** Show on the home page too (otherwise only on /projects). */
+  home?: boolean;
 };
 
 export const projects: Project[] = [
@@ -42,6 +47,7 @@ export const projects: Project[] = [
     links: [{ kind: "live", href: "https://garden-of-home-app.vercel.app/" }],
     visual: "garden",
     color: "#a3c46f",
+    home: true,
   },
   {
     id: "minimize-v2",
@@ -58,6 +64,7 @@ export const projects: Project[] = [
     links: [{ kind: "live", href: "https://minimize-v2.vercel.app/" }],
     visual: "swipe",
     color: "#7aa2d6",
+    home: true,
   },
   {
     id: "kristinecodes",
@@ -97,5 +104,61 @@ export const projects: Project[] = [
     ],
     image: tokyoNoire,
     color: "#f6c177",
+    home: true,
+  },
+  {
+    id: "studyhero",
+    title: "Study Hero",
+    summary: {
+      en: "A gamified pomodoro web app for game-lovers.",
+      ja: "ゲーム好きのための、ゲーム感覚で集中できるポモドーロWebアプリ。",
+    },
+    details: {
+      en: "A team project at Code Chrysalis. My part: Firebase sign-in, page layouts and the dashboard.",
+      ja: "Code Chrysalisでのチーム開発。担当はFirebaseのログイン、ページレイアウト、ダッシュボード。",
+    },
+    tags: ["Firebase"],
+    links: [
+      { kind: "github", href: "https://github.com/Ghost-Pepper-Greenfield/study-hero" },
+      { kind: "video", href: "https://youtu.be/W3A1CalxAh8" },
+    ],
+    image: studyHero,
+    color: "#f2a7b6",
+  },
+  {
+    id: "costofliving",
+    title: "Cost of Living",
+    summary: {
+      en: "A legacy project that helps people find their next home within their budget.",
+      ja: "予算内で次の住まいを見つける手助けをする、レガシープロジェクト。",
+    },
+    details: {
+      en: "A team project at Code Chrysalis, built on an existing codebase. My part: Firebase sign-in, page layouts and the dashboard.",
+      ja: "Code Chrysalisでの、既存のコードを引き継いだチーム開発。担当はFirebaseのログイン、ページレイアウト、ダッシュボード。",
+    },
+    tags: ["Firebase"],
+    links: [{ kind: "video", href: "https://youtu.be/iHT86r0FjlU" }],
+    image: costOfLiving,
+    color: "#e9e2d4",
+  },
+  {
+    id: "minimize",
+    title: "Minimize (v1)",
+    summary: {
+      en: "The first version of my Tinder-style decluttering app.",
+      ja: "Tinder風の断捨離アプリの最初のバージョン。",
+    },
+    details: {
+      en: "My own app at Code Chrysalis, 37 pull requests: a Next.js frontend with Firebase sign-in and Redux, an Express server, and a second server in Java.",
+      ja: "Code Chrysalisでひとりで作ったアプリ（プルリクエスト37件）。FirebaseログインとReduxを使ったNext.jsのフロントエンド、Expressのサーバー、さらにJava版のサーバーも。",
+    },
+    tags: ["Next.js", "Redux", "Express", "Java"],
+    links: [
+      { kind: "live", href: "https://www.mnmz.app/" },
+      { kind: "github", href: "https://github.com/kristinetuazon/minimize" },
+      { kind: "video", href: "https://youtu.be/w1CIF_Wsj-Y" },
+    ],
+    image: minimizeV1,
+    color: "#a3c46f",
   },
 ];

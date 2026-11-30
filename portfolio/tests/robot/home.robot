@@ -62,7 +62,7 @@ Popping A Bubble Counts It
 Projects And Scrapbook Are There
     [Tags]    smoke
     Open Site
-    Get Element Count    \#projects .pj-card    ==    4
+    Get Element Count    \#projects .pj-card    ==    3
     Get Element Count    \#offhours .oh-item    >=    7
     Get Text    \#offhours    *=    Yamanote
 
