@@ -24,6 +24,8 @@ const STATS = [
 ];
 
 const TOOLS = [
+  "Go",
+  "PostgreSQL",
   "Playwright",
   "TypeScript",
   "Node.js",

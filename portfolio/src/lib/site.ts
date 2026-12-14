@@ -37,6 +37,8 @@ export const PERSON = {
     "End-to-end testing",
     "Playwright",
     "TypeScript",
+    "Go",
+    "PostgreSQL",
     "React",
   ],
 } as const;

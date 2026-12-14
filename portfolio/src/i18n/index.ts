@@ -89,7 +89,7 @@ const en = {
       {
         tag: "Year 4 · 2026 →",
         title: "Full stack",
-        text: "Branching out from QA into full stack, starting with version history for product data: I designed the data model, then built both the backend and the screens, and I still test what I ship.",
+        text: "Branching out from QA into full stack, starting with version history for product data: I designed the data model, then built both the backend (Go and PostgreSQL) and the screens, and I still test what I ship.",
         highlights: [
           "Designed the data model for versioning before building it",
           "Every registration of a product list becomes a numbered version you can open read-only",
@@ -209,7 +209,7 @@ const en = {
           date: "Dec 2026 →",
           title: "branching out to full stack",
           text: "Next up: full stack. It starts with version history for product data: I designed the data model, then built the backend and the screens, and still write the end-to-end tests for what I ship.",
-          tags: ["Data modelling", "Backend", "Frontend"],
+          tags: ["Go", "PostgreSQL", "Data modelling"],
         },
         {
           id: "now",
@@ -411,7 +411,7 @@ const ja: Dict = {
       {
         tag: "4年目 · 2026 →",
         title: "フルスタック",
-        text: "QAからフルスタックへ。最初の仕事は商品データのバージョン履歴で、データモデルを設計し、バックエンドも画面もつくりました。もちろん、自分でつくったものは自分でテストしています。",
+        text: "QAからフルスタックへ。最初の仕事は商品データのバージョン履歴で、データモデルを設計し、バックエンド（GoとPostgreSQL）も画面もつくりました。もちろん、自分でつくったものは自分でテストしています。",
         highlights: [
           "つくる前に、バージョン管理のデータモデルを設計",
           "商品リストを登録するたびに番号つきのバージョンになり、過去のバージョンを読み取り専用で開ける",
@@ -531,7 +531,7 @@ const ja: Dict = {
           date: "2026年12月〜",
           title: "フルスタックへ",
           text: "次はフルスタック。最初は商品データのバージョン履歴で、データモデルを設計し、バックエンドと画面をつくり、出荷するもののE2Eテストもいまも自分で書いています。",
-          tags: ["データモデリング", "バックエンド", "フロントエンド"],
+          tags: ["Go", "PostgreSQL", "データモデリング"],
         },
         {
           id: "now",
