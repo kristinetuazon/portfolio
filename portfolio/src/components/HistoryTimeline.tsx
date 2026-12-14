@@ -21,6 +21,7 @@ const DOTS: Record<string, string> = {
   lazuli: "#7aa2d6",
   platform: "#a3c46f",
   qa: "#9acd32",
+  fullstack: "#4f7fbf",
   now: "#dd8e58",
 };
 
@@ -256,12 +257,63 @@ export const NowVisual = () => (
   </svg>
 );
 
+/** Full stack: a database, an API arrow, and the screen showing versions. */
+const FullstackVisual = () => (
+  <svg viewBox="0 0 220 140" className="hv-svg">
+    {/* database */}
+    <g transform="translate(22 34)">
+      <path
+        d="M0 10v52c0 6 14 10 30 10s30-4 30-10V10"
+        fill="#dde9f7"
+        stroke="#4f7fbf"
+        strokeWidth="2"
+      />
+      <ellipse cx="30" cy="10" rx="30" ry="10" fill="#fff" stroke="#4f7fbf" strokeWidth="2" />
+      <path
+        d="M0 28c0 6 14 10 30 10s30-4 30-10M0 46c0 6 14 10 30 10s30-4 30-10"
+        fill="none"
+        stroke="#4f7fbf"
+        strokeWidth="1.5"
+        opacity=".6"
+      />
+    </g>
+    {/* the API between them */}
+    <g className="hv-api" stroke="#c2956e" strokeWidth="2.5" strokeLinecap="round" fill="none">
+      <path d="M90 62h28m-6-6 6 6-6 6" />
+      <path d="M118 82H90m6-6-6 6 6 6" />
+    </g>
+    {/* the screen, with numbered versions */}
+    <rect x="126" y="24" width="82" height="92" rx="7" fill="#fff" stroke="#d8ccb6" />
+    <rect x="126" y="24" width="82" height="13" rx="7" fill="#eef3fb" />
+    {["v3", "v2", "v1"].map((v, i) => (
+      <g key={v} className="hv-version" transform={`translate(134 ${46 + i * 22})`}>
+        <rect width="66" height="16" rx="8" fill={i === 0 ? "#7aa2d6" : "#f4efe5"} />
+        <text
+          x="10"
+          y="11.5"
+          fontSize="8"
+          fill={i === 0 ? "#fff" : "#5a4a45"}
+          fontFamily="sans-serif"
+        >
+          {v}
+        </text>
+        {i === 0 && (
+          <text x="56" y="11.5" fontSize="8" fill="#fff" textAnchor="end" fontFamily="sans-serif">
+            ✓
+          </text>
+        )}
+      </g>
+    ))}
+  </svg>
+);
+
 const VISUALS: Record<ChapterId, (alt: string) => React.ReactNode> = {
   hello: () => <HelloVisual />,
   bootcamp: (alt) => <BootcampVisual alt={alt} />,
   lazuli: () => <LazuliVisual />,
   platform: () => <PlatformVisual />,
   qa: () => <QaVisual />,
+  fullstack: () => <FullstackVisual />,
   now: () => <NowVisual />,
 };
 
@@ -404,6 +456,14 @@ const HistoryTimeline = () => {
           });
         } else if (id === "qa") {
           tl.from(q(".hv-test"), { opacity: 0, x: -10, duration: 0.25, stagger: 0.25 });
+        } else if (id === "fullstack") {
+          tl.from(q(".hv-api"), { opacity: 0, x: -8, duration: 0.4 }).from(q(".hv-version"), {
+            x: 16,
+            opacity: 0,
+            duration: 0.35,
+            stagger: 0.15,
+            ease: "back.out(2)",
+          });
         } else if (id === "now") {
           tl.from(q(".hv-robot"), { y: 30, opacity: 0, duration: 0.6, ease: "back.out(2)" });
           gsap.to(q(".hv-eye"), {

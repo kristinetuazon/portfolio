@@ -30,5 +30,15 @@ export const PERSON = {
     "https://www.linkedin.com/in/kristinejanetuazon/",
     "https://www.instagram.com/kristinetuazon/",
   ],
-  knowsAbout: ["Frontend development", "End-to-end testing", "Playwright", "TypeScript", "React"],
+  knowsAbout: [
+    "Full-stack development",
+    "Frontend development",
+    "Data modelling",
+    "End-to-end testing",
+    "Playwright",
+    "TypeScript",
+    "Go",
+    "PostgreSQL",
+    "React",
+  ],
 } as const;
