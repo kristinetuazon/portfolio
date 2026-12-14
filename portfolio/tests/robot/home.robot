@@ -43,10 +43,12 @@ Lazuli Shows Three Years On The Skewer
     [Tags]    smoke    lazuli
     Open Site
     Text Should Contain    \#lazuli h2    Software Engineer
-    Get Element Count    .lz-card    ==    3
+    Get Element Count    .lz-card    ==    4
     Text Should Contain    .lz-card-0    Year 1
     Text Should Contain    .lz-card-2    QA & end-to-end testing
-    Text Should Contain    .lz-card-2    now
+    Text Should Contain    .lz-card-3    Full stack
+    Text Should Contain    .lz-card-3    next
+    Text Should Contain    \#lazuli    full stack, with a tester's eye
 
 Popping A Bubble Counts It
     [Tags]    bubbles

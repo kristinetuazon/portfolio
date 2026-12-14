@@ -121,7 +121,7 @@ export default async function og(req: NextApiRequest, res: NextApiResponse) {
         >
           {letter
             ? "a letter from Kristine, software engineer in Japan"
-            : "Software engineer in Yokohama, Japan · QA & frontend at Lazuli"}
+            : "Full-stack software engineer in Yokohama, with a tester's eye"}
         </div>
       </div>
 

@@ -5,12 +5,13 @@ import { timeAtLazuli, useLocale, useT } from "../i18n";
 
 const noop = () => () => {};
 
-// Her three years at Lazuli, one dango each, left to right along the skewer.
-// (The words for each year live in src/i18n.)
-const ROLES = [
+// Her years at Lazuli, one dango each, left to right along the skewer; the
+// last (Lazuli blue) is where she's heading next. (The words live in src/i18n.)
+const ROLES: { color: string; shades: string[]; badge?: "next" }[] = [
   { color: "#f2a7b6", shades: ["#fde4ea", "#efa3b3", "#b86a7c"] },
   { color: "#e9e2d4", shades: ["#ffffff", "#ebe4d6", "#a99f8c"] },
-  { color: "#a3c46f", shades: ["#e3f0c9", "#9cbd63", "#5b7a33"], now: true },
+  { color: "#a3c46f", shades: ["#e3f0c9", "#9cbd63", "#5b7a33"] },
+  { color: "#7aa2d6", shades: ["#dde9f7", "#7aa2d6", "#3f6696"], badge: "next" },
 ];
 
 // The headline numbers; they count up as the section comes in.
@@ -34,15 +35,16 @@ const TOOLS = [
   "Claude Code (skills, MCP)",
 ];
 
-// The timeline drawing (SVG units). Three dango snug on a bamboo skewer in the
-// middle; a string runs from each down to its year's card below.
+// The timeline drawing (SVG units). The dango sit snug on a bamboo skewer in
+// the middle; on wide screens a string runs from each down to its year's card.
 const VB_W = 1200;
 const VB_H = 300;
 const CY = 110; // skewer height
 const R = 62;
-const BALLS = [{ cx: 600 - 2 * R + 6 }, { cx: 600 }, { cx: 600 + 2 * R - 6 }];
-// Centres of the three card columns (grid of 3 with gaps, max-w-6xl), in SVG units.
-const COLS = [189, 600, 1011];
+const STEP = 2 * R - 6; // neighbouring dango overlap a little
+const BALLS = ROLES.map((_, i) => ({ cx: 600 + (i - (ROLES.length - 1) / 2) * STEP }));
+// Centres of the four card columns (grid of 4 with gaps, max-w-6xl), in SVG units.
+const COLS = [138, 446, 754, 1062];
 
 const LazuliSection = () => {
   const root = useRef<HTMLElement>(null);
@@ -148,7 +150,7 @@ const LazuliSection = () => {
           scrollTrigger: {
             trigger: ".lz-timeline",
             start: "center center",
-            end: "+=160%",
+            end: "+=200%",
             pin: true,
             scrub: 0.6,
           },
@@ -324,7 +326,7 @@ const LazuliSection = () => {
               {/* Strings from each dango down to its year (wide screens only). They are
                   dashed, so they draw in through a mask (drawing a dashed path directly
                   would break the dashes). */}
-              <g className="hidden lg:inline" fill="none" strokeLinecap="round">
+              <g className="hidden xl:inline" fill="none" strokeLinecap="round">
                 {BALLS.map(({ cx }, i) => {
                   const d = `M${cx} ${CY + R - 6} C ${cx} ${CY + R + 70}, ${COLS[i]} ${VB_H - 90}, ${COLS[i]} ${VB_H}`;
                   return (
@@ -357,7 +359,7 @@ const LazuliSection = () => {
                 <ellipse
                   cx="600"
                   cy={CY + R + 16}
-                  rx="230"
+                  rx="270"
                   ry="10"
                   fill="#000"
                   opacity=".35"
@@ -417,11 +419,11 @@ const LazuliSection = () => {
             </svg>
           </div>
 
-          <ol className="mt-6 grid gap-6 lg:mt-0 lg:grid-cols-3 lg:gap-8">
+          <ol className="mt-6 grid gap-6 lg:grid-cols-2 lg:gap-8 xl:mt-0 xl:grid-cols-4 xl:gap-8">
             {ROLES.map((role, i) => (
               <li
                 key={t.lazuli.years[i]!.title}
-                className={`lz-card lz-card-${i} rounded-3xl border-2 bg-charcoal/80 p-7 backdrop-blur`}
+                className={`lz-card lz-card-${i} rounded-3xl border-2 bg-charcoal/80 p-7 backdrop-blur xl:p-6`}
                 style={{ borderColor: role.color }}
               >
                 <p
@@ -436,9 +438,12 @@ const LazuliSection = () => {
                     }}
                   />
                   {t.lazuli.years[i]!.tag}
-                  {"now" in role && (
-                    <span className="rounded-full bg-[#a3c46f] px-2 py-px text-[0.65rem] tracking-wider text-ink">
-                      {t.lazuli.now}
+                  {role.badge && (
+                    <span
+                      className="rounded-full px-2 py-px text-[0.65rem] tracking-wider text-ink"
+                      style={{ background: role.color }}
+                    >
+                      {t.lazuli.next}
                     </span>
                   )}
                 </p>

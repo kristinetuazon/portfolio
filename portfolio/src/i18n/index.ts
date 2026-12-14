@@ -14,7 +14,7 @@ const en = {
   meta: {
     title: "Kristine Tuazon · Software Engineer · kristineCodes;",
     description:
-      "Kristine Tuazon is a software engineer in Yokohama, Japan: frontend and end-to-end testing (QA) at Lazuli. Portfolio, projects and letters.",
+      "Kristine Tuazon is a full-stack software engineer in Yokohama, Japan, with a tester's eye: frontend, backend and end-to-end testing at Lazuli. Portfolio, projects and letters.",
     imageAlt: "Kristine Tuazon, software engineer in Yokohama, Japan",
   },
   nav: {
@@ -42,14 +42,14 @@ const en = {
     since: "June 2023 – now",
     place: "Tokyo, hybrid",
     tenureFallback: "3+ years",
-    tagline: "mostly QA, with a frontend heart",
+    tagline: "full stack, with a tester's eye",
     blurbBefore: "Lazuli is a Japanese SaaS startup. Its",
     blurbProduct: "Product Data Platform",
     blurbAfter: "helps companies collect, clean and put their product data to work.",
     stats: ["tests", "products", "PRs merged", "tickets covered", "bugs filed"],
     toolsLabel: "Tools I use",
-    timeline: "three years, three dango",
-    now: "now",
+    timeline: "three years, four dango: the fourth is what's next",
+    next: "next",
     years: [
       {
         tag: "Year 1 · 2023–24",
@@ -75,9 +75,9 @@ const en = {
         ],
       },
       {
-        tag: "Year 3 · 2025–now",
+        tag: "Year 3 · 2025–26",
         title: "QA & end-to-end testing",
-        text: "I built Lazuli's end-to-end test suite from scratch and I own it: about 390 Playwright tests across three products, run on dev, staging and production in three browsers. CI checks stop a broken test from being merged, and I tracked down the race condition behind random test failures.",
+        text: "I built Lazuli's end-to-end test suite from scratch and ran it: about 390 Playwright tests across three products, run on dev, staging and production in three browsers. CI checks stop a broken test from being merged, and I tracked down the race condition behind random test failures.",
         highlights: [
           "Accuracy tests that score PDF and Excel extraction against real product catalogues",
           "Regression tests written from bug tickets, part of every release",
@@ -86,10 +86,23 @@ const en = {
           "Rewrote the help centre for the new product",
         ],
       },
+      {
+        tag: "Year 4 · 2026 →",
+        title: "Full stack",
+        text: "Branching out from QA into full stack, starting with version history for product data: I designed the data model, then built both the backend and the screens, and I still test what I ship.",
+        highlights: [
+          "Designed the data model for versioning before building it",
+          "Every registration of a product list becomes a numbered version you can open read-only",
+          "Restore any past version as the newest, and filter to just the rows a version changed",
+          "Save edits as a new version, with rule checks and the exact cells a newer version changed",
+          "Track what's changed since the last export, per template and destination",
+          "End-to-end tests for each new flow, written as I build it",
+        ],
+      },
     ],
   },
   offhours: {
-    lead: "when I'm not writing tests, I'm usually making something",
+    lead: "when I'm not coding, I'm usually making something",
     title: "off the clock;",
     onFoot: "on foot ✓",
     photoAlts: {
@@ -186,10 +199,17 @@ const en = {
         },
         {
           id: "qa",
-          date: "2025 – now",
+          date: "2025 – 26",
           title: "into QA",
           text: "I moved into quality engineering and built Lazuli's end-to-end test platform almost from scratch: Playwright suites across every product area, run on dev, staging and production, with CI rules that keep the tests reliable.",
           tags: ["Playwright", "GitHub Actions", "GritQL"],
+        },
+        {
+          id: "fullstack",
+          date: "Dec 2026 →",
+          title: "branching out to full stack",
+          text: "Next up: full stack. It starts with version history for product data: I designed the data model, then built the backend and the screens, and still write the end-to-end tests for what I ship.",
+          tags: ["Data modelling", "Backend", "Frontend"],
         },
         {
           id: "now",
@@ -316,7 +336,7 @@ const ja: Dict = {
   meta: {
     title: "Kristine Tuazon · ソフトウェアエンジニア · kristineCodes;",
     description:
-      "横浜在住のソフトウェアエンジニア、Kristine Tuazonのポートフォリオ。LazuliでフロントエンドとE2Eテスト（QA）を担当しています。",
+      "横浜在住のソフトウェアエンジニア、Kristine Tuazonのポートフォリオ。Lazuliでフロントエンド・バックエンド・E2Eテストまで、テスターの目をもつフルスタックエンジニアとして働いています。",
     imageAlt: "横浜在住のソフトウェアエンジニア、Kristine Tuazon",
   },
   nav: {
@@ -344,14 +364,14 @@ const ja: Dict = {
     since: "2023年6月〜現在",
     place: "東京・ハイブリッド勤務",
     tenureFallback: "3年以上",
-    tagline: "おもにQA、でも心はフロントエンド",
+    tagline: "テスターの目をもつ、フルスタック",
     blurbBefore: "Lazuliは日本のSaaSスタートアップ。",
     blurbProduct: "Product Data Platform",
     blurbAfter: "で、企業の商品データを集めて、整えて、活かすお手伝いをしています。",
     stats: ["テスト", "プロダクト", "マージしたPR", "対応チケット", "起票したバグ"],
     toolsLabel: "使っているツール",
-    timeline: "3年で、お団子みっつ",
-    now: "いま",
+    timeline: "3年で、お団子よっつ（4つめは、これから）",
+    next: "これから",
     years: [
       {
         tag: "1年目 · 2023–24",
@@ -377,9 +397,9 @@ const ja: Dict = {
         ],
       },
       {
-        tag: "3年目 · 2025–現在",
+        tag: "3年目 · 2025–26",
         title: "QA・E2Eテスト",
-        text: "LazuliのE2Eテストスイートをゼロから構築し、責任者として運用しています。3つのプロダクトにわたる約390件のPlaywrightテストを、開発・ステージング・本番の各環境で3種類のブラウザに対して実行。壊れたテストがマージされないようCIでチェックし、テストがランダムに失敗する原因だった競合状態も突き止めました。",
+        text: "LazuliのE2Eテストスイートをゼロから構築し、責任者として運用してきました。3つのプロダクトにわたる約390件のPlaywrightテストを、開発・ステージング・本番の各環境で3種類のブラウザに対して実行。壊れたテストがマージされないようCIでチェックし、テストがランダムに失敗する原因だった競合状態も突き止めました。",
         highlights: [
           "実際の商品カタログを使って、PDFやExcelからの抽出精度を測るテスト",
           "バグのチケットをもとにした回帰テストを、リリースのたびに実行",
@@ -388,10 +408,23 @@ const ja: Dict = {
           "新しいプロダクトに合わせてヘルプセンターを書き直し",
         ],
       },
+      {
+        tag: "4年目 · 2026 →",
+        title: "フルスタック",
+        text: "QAからフルスタックへ。最初の仕事は商品データのバージョン履歴で、データモデルを設計し、バックエンドも画面もつくりました。もちろん、自分でつくったものは自分でテストしています。",
+        highlights: [
+          "つくる前に、バージョン管理のデータモデルを設計",
+          "商品リストを登録するたびに番号つきのバージョンになり、過去のバージョンを読み取り専用で開ける",
+          "過去のバージョンを最新として復元、そのバージョンで変わった行だけに絞り込み",
+          "編集を新しいバージョンとして保存。ルールチェックと、新しいバージョンで変わったセルの表示つき",
+          "テンプレートと出力先ごとに、前回の出力からの変更を記録",
+          "新しい流れごとに、つくりながらE2Eテストも書く",
+        ],
+      },
     ],
   },
   offhours: {
-    lead: "テストを書いていないときは、だいたい何かをつくっています",
+    lead: "コードを書いていないときは、だいたい何かをつくっています",
     title: "おやすみの日;",
     onFoot: "完歩 ✓",
     photoAlts: {
@@ -488,10 +521,17 @@ const ja: Dict = {
         },
         {
           id: "qa",
-          date: "2025年〜現在",
+          date: "2025〜26年",
           title: "QAの道へ",
           text: "品質エンジニアリングに移り、LazuliのE2Eテスト基盤をほぼゼロから構築。すべてのプロダクト領域をカバーするPlaywrightのテストを開発・ステージング・本番で実行し、テストを安定させるCIのルールも整えました。",
           tags: ["Playwright", "GitHub Actions", "GritQL"],
+        },
+        {
+          id: "fullstack",
+          date: "2026年12月〜",
+          title: "フルスタックへ",
+          text: "次はフルスタック。最初は商品データのバージョン履歴で、データモデルを設計し、バックエンドと画面をつくり、出荷するもののE2Eテストもいまも自分で書いています。",
+          tags: ["データモデリング", "バックエンド", "フロントエンド"],
         },
         {
           id: "now",

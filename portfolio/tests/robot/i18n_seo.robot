@@ -134,10 +134,10 @@ Sitemap And Robots Point At Each Other
 The History Timeline Has Every Chapter In Both Languages
     [Tags]    smoke    history    i18n
     Open Site
-    Get Element Count    .ht-chapter    ==    6
+    Get Element Count    .ht-chapter    ==    7
     Get Element Count    .ht-rail-fill    ==    1
     Get Element Count    .ht-bar    ==    4
     Text Should Contain    .ht-chapter[data-id="bootcamp"]    Code Chrysalis
     Open Site    /ja
-    Get Element Count    .ht-chapter    ==    6
+    Get Element Count    .ht-chapter    ==    7
     Text Should Contain    .ht-chapter[data-id="lazuli"]    Lazuliへ
