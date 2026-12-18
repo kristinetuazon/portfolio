@@ -2,7 +2,7 @@ import type { GetServerSideProps } from "next";
 import { loadPosts } from "../services/blog/loader";
 import { absolute } from "../lib/site";
 
-/** Sitemap for search engines: the home and projects pages in both languages, the mailbox and every letter. */
+/** Sitemap for search engines: the home, projects and 2027 pages in both languages, the mailbox and every letter. */
 export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   const posts = await loadPosts({ includeDrafts: false });
   const newest = posts[0]?.updated ?? posts[0]?.publishedAt;
@@ -23,6 +23,8 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     both("/ja", "/", "/ja"),
     both("/projects", "/projects", "/ja/projects"),
     both("/ja/projects", "/projects", "/ja/projects"),
+    both("/2027", "/2027", "/ja/2027"),
+    both("/ja/2027", "/2027", "/ja/2027"),
     page("/mailbox", newest),
     ...posts.map((p) => page(`/mailbox/${p.slug}`, p.updated ?? p.publishedAt)),
   ];
