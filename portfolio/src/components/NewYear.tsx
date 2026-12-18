@@ -402,6 +402,12 @@ const SamplerRow = ({ habit, index, seen }: { habit: Habit; index: number; seen:
                     style={{ animationDelay: `${i * 0.06}s` }}
                     pathLength={1}
                   />
+                  <path
+                    d="M2.4 2.6 7.6 7.8M7.6 2.6 2.4 7.8"
+                    className={seen ? "stitch-shine is-seen" : "stitch-shine"}
+                    style={{ animationDelay: `${i * 0.06}s` }}
+                    pathLength={1}
+                  />
                 </svg>
               )}
             </li>
