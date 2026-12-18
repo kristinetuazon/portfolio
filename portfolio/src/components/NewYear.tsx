@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useLocale, useT, type Locale } from "../i18n";
+import { gsap, reducedMotion, useGSAP } from "../lib/gsap";
 import {
   BIG_GOALS,
   HABITS,
@@ -103,45 +104,207 @@ export const Kakizome = () => {
 
 // --- Daruma -------------------------------------------------------------------
 
-const DarumaSvg = ({ done }: { done: boolean }) => (
-  <svg viewBox="0 0 100 110" className="daruma-svg" aria-hidden="true">
-    {/* body */}
+/**
+ * Each goal gets its own daruma: a colour (coloured daruma carry their own
+ * wishes) and a little prop. White for prayer, blue for study, pink for
+ * the people close to me, purple for writing.
+ */
+type Look = { body: string; edge: string; face: string; trim: string; prop: string };
+const LOOKS: Record<string, Look> = {
+  prayer: { body: "#f3ede2", edge: "#c9bca6", face: "#fffdf7", trim: "#c9a040", prop: "hands" },
+  research: { body: "#4f7cae", edge: "#34597f", face: "#fbf6ea", trim: "#e3b24f", prop: "glasses" },
+  listen: { body: "#e58fa6", edge: "#b9627b", face: "#fbf6ea", trim: "#d9a640", prop: "ear" },
+  write: { body: "#8a5a9e", edge: "#63407a", face: "#fbf6ea", trim: "#e3b24f", prop: "pencil" },
+};
+const RED: Look = { body: "#c8352e", edge: "#8f2220", face: "#fbf6ea", trim: "#d9a640", prop: "" };
+
+const Prop = ({ kind, look }: { kind: string; look: Look }) => {
+  switch (kind) {
+    case "hands":
+      return (
+        <g className="daruma-prop">
+          <path d="M50 72c-6 5-8 16-5 28h5Z" fill="#f6d2b8" stroke="#b98a6a" strokeWidth="1.3" />
+          <path d="M50 72c6 5 8 16 5 28h-5Z" fill="#f6d2b8" stroke="#b98a6a" strokeWidth="1.3" />
+        </g>
+      );
+    case "glasses":
+      return (
+        <g className="daruma-prop" fill="rgb(255 255 255 / 0.15)" stroke="#2b2129" strokeWidth="2">
+          <circle cx="39" cy="43" r="11" />
+          <circle cx="61" cy="43" r="11" />
+          <path d="M28 41l-5-3M72 41l5-3" fill="none" strokeLinecap="round" />
+        </g>
+      );
+    case "ear":
+      return (
+        <g className="daruma-prop">
+          <path
+            d="M86 32c13-5 21 10 14 22c-4 7-9 8-13 3"
+            fill="#f6c0cd"
+            stroke={look.edge}
+            strokeWidth="1.6"
+          />
+          <path d="M90 38c7-1 8 9 3 13" fill="none" stroke={look.edge} strokeWidth="1.3" />
+          <path
+            d="M105 36q5 7 0 14M110 31q8 12 0 24"
+            fill="none"
+            stroke={look.trim}
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            className="daruma-sound"
+          />
+        </g>
+      );
+    case "pencil":
+      return (
+        <g className="daruma-prop" transform="rotate(32 84 80)">
+          <rect x="80" y="52" width="8" height="6" rx="1.5" fill="#f2a7b8" />
+          <rect
+            x="80"
+            y="58"
+            width="8"
+            height="28"
+            fill="#f2c14e"
+            stroke="#b58a2a"
+            strokeWidth="1"
+          />
+          <path d="M80 86h8l-4 10Z" fill="#f3d9b0" stroke="#b58a2a" strokeWidth="1" />
+          <path d="M82.6 92h2.8l-1.4 4Z" fill="#2b2129" />
+        </g>
+      );
+    default:
+      return null;
+  }
+};
+
+const DarumaSvg = ({ done, look }: { done: boolean; look: Look }) => (
+  <svg viewBox="-12 0 126 112" className="daruma-svg" aria-hidden="true">
     <path
       d="M50 6C24 6 10 30 10 58c0 30 16 46 40 46s40-16 40-46C90 30 76 6 50 6Z"
-      className="daruma-body"
+      fill={look.body}
+      stroke={look.edge}
+      strokeWidth="1.5"
     />
-    {/* face */}
-    <ellipse cx="50" cy="44" rx="27" ry="23" className="daruma-face" />
-    {/* brows and beard, in gold */}
-    <path d="M30 30q8-7 16-1M54 29q8-6 16 1" className="daruma-gold" />
-    <path d="M34 58q4 6 8 2q4 6 8 0q4 6 8 0q4 4 8-2" className="daruma-gold" />
+    <ellipse
+      cx="50"
+      cy="44"
+      rx="27"
+      ry="23"
+      fill={look.face}
+      stroke={look.edge}
+      strokeWidth="0.6"
+    />
+    <path d="M30 30q8-7 16-1M54 29q8-6 16 1" className="daruma-gold" stroke={look.trim} />
+    <path d="M34 58q4 6 8 2q4 6 8 0q4 6 8 0q4 4 8-2" className="daruma-gold" stroke={look.trim} />
+    {/* blush, when poked */}
+    <ellipse cx="28" cy="53" rx="5" ry="3" className="daruma-blush" />
+    <ellipse cx="72" cy="53" rx="5" ry="3" className="daruma-blush" />
     {/* eyes: the left is painted the day you make the wish */}
     <circle cx="39" cy="43" r="8" className="daruma-eye" />
     <circle cx="61" cy="43" r="8" className="daruma-eye" />
-    <circle cx="39" cy="43" r="4.6" className="daruma-pupil" />
-    {done && <circle cx="61" cy="43" r="4.6" className="daruma-pupil is-new" />}
-    {/* belly mark: 福, luck, in gold */}
-    <text x="50" y="91" textAnchor="middle" className="daruma-belly">
-      福
-    </text>
+    <g className="daruma-pupils">
+      <circle cx="39" cy="43" r="4.6" className="daruma-pupil" />
+      {done && <circle cx="61" cy="43" r="4.6" className="daruma-pupil is-new" />}
+    </g>
+    {look.prop !== "hands" && (
+      <text x="50" y="91" textAnchor="middle" className="daruma-belly" fill={look.trim}>
+        福
+      </text>
+    )}
+    <Prop kind={look.prop} look={look} />
   </svg>
 );
+
+/** Where a drag on each daruma started, and whether it has moved yet. */
+const drags = new WeakMap<Element, { x: number; moved: boolean }>();
 
 const Daruma = ({ goal }: { goal: BigGoal }) => {
   const t = useT();
   const locale = useLocale();
-  const [wobble, setWobble] = useState(0);
+  const root = useRef<HTMLLIElement>(null);
   const done = Boolean(goal.done);
+  const look = LOOKS[goal.id] ?? RED;
+
+  const { contextSafe } = useGSAP(
+    () => {
+      if (reducedMotion()) return;
+      // The painted eye watches the pointer.
+      const svg = root.current?.querySelector<SVGSVGElement>(".daruma-svg");
+      const pupils = root.current?.querySelector(".daruma-pupils");
+      if (!svg || !pupils) return;
+      const toX = gsap.quickTo(pupils, "x", { duration: 0.35, ease: "power3" });
+      const toY = gsap.quickTo(pupils, "y", { duration: 0.35, ease: "power3" });
+      const look = (e: PointerEvent) => {
+        const box = svg.getBoundingClientRect();
+        const dx = e.clientX - (box.left + box.width * 0.48);
+        const dy = e.clientY - (box.top + box.height * 0.39);
+        const len = Math.hypot(dx, dy) || 1;
+        const reach = Math.min(1, len / 240) * 2.6;
+        toX((dx / len) * reach);
+        toY((dy / len) * reach);
+      };
+      window.addEventListener("pointermove", look, { passive: true });
+      return () => window.removeEventListener("pointermove", look);
+    },
+    { scope: root },
+  );
+
+  /** A poke: it rocks, blushes, and settles. */
+  const poke = contextSafe(() => {
+    if (reducedMotion()) return;
+    gsap
+      .timeline()
+      .to(".daruma-wobble", { rotation: -20, duration: 0.14, ease: "power2.out" })
+      .to(".daruma-wobble", { rotation: 0, duration: 1.5, ease: "elastic.out(1.1, 0.25)" });
+    gsap
+      .timeline()
+      .to(".daruma-blush", { opacity: 0.75, duration: 0.2 })
+      .to(".daruma-blush", { opacity: 0, duration: 0.6, delay: 1 });
+  });
+
+  // Drag it over; let go and it rights itself, the way daruma always do.
+  const onDown = contextSafe((e: React.PointerEvent<HTMLButtonElement>) => {
+    drags.set(e.currentTarget, { x: e.clientX, moved: false });
+    e.currentTarget.setPointerCapture(e.pointerId);
+    gsap.killTweensOf(".daruma-wobble");
+  });
+  const onMove = contextSafe((e: React.PointerEvent<HTMLButtonElement>) => {
+    const drag = drags.get(e.currentTarget);
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 4) drag.moved = true;
+    if (drag.moved && !reducedMotion()) {
+      gsap.set(".daruma-wobble", { rotation: Math.max(-85, Math.min(85, dx * 0.7)) });
+    }
+  });
+  const onUp = contextSafe((e: React.PointerEvent<HTMLButtonElement>) => {
+    const drag = drags.get(e.currentTarget);
+    if (!drag) return;
+    drags.delete(e.currentTarget);
+    const moved = drag.moved;
+    if (!moved) return poke();
+    gsap.to(".daruma-wobble", { rotation: 0, duration: 1.8, ease: "elastic.out(1.2, 0.3)" });
+    gsap
+      .timeline()
+      .to(".daruma-blush", { opacity: 0.75, duration: 0.2 })
+      .to(".daruma-blush", { opacity: 0, duration: 0.6, delay: 1.2 });
+  });
+
   return (
-    <li className={done ? "daruma is-done" : "daruma"}>
+    <li ref={root} className={done ? "daruma is-done" : "daruma"}>
       <button
         type="button"
         className="daruma-btn"
         aria-label={t.year.poke}
-        onClick={() => setWobble((w) => w + 1)}
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={onUp}
+        // Keyboard presses arrive as clicks with no pointer behind them.
+        onClick={(e) => e.detail === 0 && poke()}
       >
-        <span key={wobble} className={wobble ? "daruma-wobble is-wobbling" : "daruma-wobble"}>
-          <DarumaSvg done={done} />
+        <span className="daruma-wobble">
+          <DarumaSvg done={done} look={look} />
         </span>
       </button>
       <h3 className="daruma-title">{goal.title[locale]}</h3>
@@ -258,55 +421,68 @@ export const Sampler = () => {
   );
 };
 
-// --- Ema ----------------------------------------------------------------------
+// --- Stamp card ---------------------------------------------------------------
 
-const Ema = ({ wish, index }: { wish: Wish; index: number }) => {
+const StampSlot = ({ wish, index, seen }: { wish: Wish; index: number; seen: boolean }) => {
   const t = useT();
   const locale = useLocale();
-  const [flipped, setFlipped] = useState(false);
-  const done = Boolean(wish.done);
+  // Tapping a stamp presses it again.
+  const [presses, setPresses] = useState(0);
+  const date = wish.done ? shortDate(wish.done, locale) : null;
+  const dot = wish.done
+    ? wish.done.slice(5).replace("-", ".").replace(/^0/, "").replace(".0", ".")
+    : "";
   return (
-    <li className="ema">
-      <span className="ema-hang" style={{ animationDelay: `${index * -0.7}s` }}>
-        <span className="ema-cord" aria-hidden="true" />
-        <button
-          type="button"
-          className={flipped ? "ema-card is-flipped" : "ema-card"}
-          aria-pressed={flipped}
-          aria-label={t.year.turn(wish.title[locale])}
-          onClick={() => setFlipped((f) => !f)}
-        >
-          <span className="ema-face ema-front">
-            <span className="ema-hole" aria-hidden="true" />
-            <span className="ema-text">{wish.title[locale]}</span>
-            {done && (
-              <span className="ema-stamp" aria-hidden="true">
-                済
-              </span>
-            )}
+    <li className={wish.done ? "stamp-slot is-done" : "stamp-slot"}>
+      <button
+        type="button"
+        className="stamp-circle"
+        aria-label={`${wish.title[locale]}: ${date ? t.year.stampDone(date) : t.year.stampOpen}`}
+        onClick={() => setPresses((n) => n + 1)}
+      >
+        <span className="stamp-number" aria-hidden="true">
+          {index + 1}
+        </span>
+        {wish.done ? (
+          <span
+            key={presses}
+            className={seen ? "stamp-hanko is-pressed" : "stamp-hanko"}
+            style={{ animationDelay: presses ? "0s" : `${0.3 + index * 0.18}s` }}
+            aria-hidden="true"
+          >
+            <span className="stamp-hanko-kanji">済</span>
+            <span className="stamp-hanko-date">{dot}</span>
           </span>
-          <span className="ema-face ema-back" aria-hidden={!flipped}>
-            <span className="ema-hole" aria-hidden="true" />
-            <span className="ema-text">
-              {done ? t.year.wishBackDone(shortDate(wish.done!, locale)) : t.year.wishBackOpen}
-              {wish.note && <span className="ema-note">{wish.note[locale]}</span>}
-            </span>
+        ) : (
+          <span className="stamp-ghost" aria-hidden="true">
+            済
           </span>
-        </button>
-      </span>
+        )}
+      </button>
+      <p className="stamp-label">{wish.title[locale]}</p>
+      {wish.note && <p className="stamp-note">{wish.note[locale]}</p>}
     </li>
   );
 };
 
-export const EmaRack = () => (
-  <div className="ema-rack">
-    <ul className="ema-row">
-      {WISHES.map((w, i) => (
-        <Ema key={w.id} wish={w} index={i} />
-      ))}
-    </ul>
-  </div>
-);
+export const StampCard = () => {
+  const t = useT();
+  const [ref, seen] = useSeen<HTMLDivElement>();
+  const done = WISHES.filter((w) => w.done).length;
+  return (
+    <div ref={ref} className="stamp-card">
+      <div className="stamp-card-head">
+        <span className="stamp-card-title">{t.year.cardTitle}</span>
+        <span className="stamp-card-count">{t.year.cardCount(done, WISHES.length)}</span>
+      </div>
+      <ol className="stamp-grid">
+        {WISHES.map((w, i) => (
+          <StampSlot key={w.id} wish={w} index={i} seen={seen} />
+        ))}
+      </ol>
+    </div>
+  );
+};
 
 // --- The year so far, on a skewer ---------------------------------------------
 
