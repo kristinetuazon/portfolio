@@ -720,7 +720,8 @@ const ja: Dict = {
     yearDuring: (pct: number) => `2027年、${pct}%すぎました`,
     yearAfter: "2027年、おしまい",
     tally: (done: number, total: number) => `${total}こ中${done}こ達成`,
-    credit: "筆順データ：KanjiVG（Ulrich Apel、CC BY-SA 3.0）。聖句は口語訳聖書より。",
+    credit:
+      "筆順データ：KanjiVG（Ulrich Apel、CC BY-SA 3.0）。聖書 新改訳2017©2017 新日本聖書刊行会。",
   },
 };
 

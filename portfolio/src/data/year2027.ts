@@ -19,27 +19,27 @@ export const KAKIZOME = { kanji: "喜", word: { en: "joy", ja: "よろこび" } 
 /** 0 seed, 1 sprout, 2 bud. A `done` date means it's in bloom. */
 export type Stage = 0 | 1 | 2;
 
-/** Verses of the year, under the kakizome. Japanese from the 口語訳 (Colloquial Japanese, 1955). */
+/** Verses of the year, under the kakizome. Japanese: 聖書 新改訳2017 ©2017 新日本聖書刊行会. */
 export const VERSES: { ref: Text; text: Text }[] = [
   {
     ref: { en: "Psalm 16:11", ja: "詩篇 16:11" },
     text: {
       en: "You make known to me the path of life; in your presence there is fullness of joy; at your right hand are pleasures forevermore.",
-      ja: "あなたはいのちの道をわたしに示される。あなたの前には満ちあふれる喜びがあり、あなたの右には、とこしえにもろもろの楽しみがある。",
+      ja: "あなたは私に いのちの道を知らせてくださいます。満ち足りた喜びが あなたの御前にあり 楽しみが あなたの右にとこしえにあります。",
     },
   },
   {
     ref: { en: "Nehemiah 8:10", ja: "ネヘミヤ記 8:10" },
     text: {
       en: "Do not grieve, for the joy of the LORD is your strength.",
-      ja: "憂えてはならない。主を喜ぶことはあなたがたの力です。",
+      ja: "悲しんではならない。主を喜ぶことは、あなたがたの力だからだ。",
     },
   },
   {
     ref: { en: "Psalm 126:3", ja: "詩篇 126:3" },
     text: {
       en: "The LORD has done great things for us, and we are filled with joy.",
-      ja: "主はわれらのために大いなる事をなされたので、われらは喜んだ。",
+      ja: "主は私たちのために大いなることをなさり 私たちは喜んだ。",
     },
   },
 ];

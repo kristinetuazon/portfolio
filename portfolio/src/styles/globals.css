@@ -1933,6 +1933,26 @@ a.lang-option:focus-visible {
   gap: 1.4rem;
   text-align: center;
 }
+/* Wider screens: the three verses side by side, with a thin rule between */
+@media (min-width: 768px) {
+  .verses {
+    max-width: none;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .verse {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+  }
+  .verse + .verse {
+    border-left: 1px solid rgb(var(--c-creme) / 0.25);
+  }
+  .verse-text {
+    font-size: 0.98rem;
+  }
+}
 .verse {
   animation: verse-in 0.8s ease-out backwards;
 }
