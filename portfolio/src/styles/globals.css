@@ -2170,33 +2170,15 @@ a.lang-option:focus-visible {
 .sampler {
   margin-top: 2rem;
   padding: 1.5rem clamp(1rem, 3vw, 2.25rem) 2rem;
-  border-radius: 6px;
+  border-radius: 4px;
   color: #2b2129;
-  /* aida: woven threads both ways, with the holes the needle goes through */
-  background-color: #f6eedb;
-  background-image:
-    radial-gradient(circle, rgb(70 50 35 / 0.28) 1px, transparent 1.4px),
-    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.55) 0 2px, transparent 2px 6px),
-    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.55) 0 2px, transparent 2px 6px),
-    repeating-linear-gradient(0deg, rgb(120 90 60 / 0.08) 0 1px, transparent 1px 6px),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .18 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  background-size:
-    6px 6px,
-    auto,
-    auto,
-    auto,
-    180px 180px;
-  background-position:
-    3px 3px,
-    0 0,
-    0 0,
-    0 0,
-    0 0;
+  background-color: #fbf6ea;
+  background-image: radial-gradient(circle, rgb(43 33 41 / 0.16) 0.9px, transparent 1.2px);
+  background-size: 8px 8px;
   box-shadow:
-    inset 0 0 0 8px #f6eedb,
-    inset 0 0 0 10px #c8352e,
-    inset 0 0 0 12px #f6eedb,
-    0 22px 44px -22px rgb(0 0 0 / 0.65);
+    inset 0 0 0 6px #fbf6ea,
+    inset 0 0 0 7.5px rgb(43 33 41 / 0.18),
+    0 18px 40px -22px rgb(0 0 0 / 0.55);
 }
 .sampler-months {
   display: grid;
@@ -2242,34 +2224,28 @@ a.lang-option:focus-visible {
   border: 1.5px dashed rgb(107 74 58 / 0.55);
 }
 .stitch.is-done {
-  background: rgb(255 255 255 / 0.35);
+  position: relative;
+  background: none;
   border-style: solid;
   border-color: rgb(107 74 58 / 0.2);
 }
-.stitch svg {
-  width: 1.5rem;
-  height: 1.5rem;
-  overflow: visible;
+/* little Xs in thread colour, tiled across the whole box */
+.stitch-fill {
+  position: absolute;
+  inset: 2px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 2 8 8M8 2 2 8' stroke='%23000' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E")
+    0 0 / 9px 9px round;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 2 8 8M8 2 2 8' stroke='%23000' stroke-width='2.3' stroke-linecap='round'/%3E%3C/svg%3E")
+    0 0 / 9px 9px round;
+  clip-path: inset(0 100% 0 0);
 }
-.stitch-x {
-  fill: none;
-  stroke-width: 2.8;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
+.stitch-fill.is-seen {
+  animation: stitch-sew 0.9s steps(10) forwards;
 }
-/* a thin light line along the thread, so it reads as floss */
-.stitch-shine {
-  fill: none;
-  stroke: rgb(255 255 255 / 0.45);
-  stroke-width: 0.8;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-}
-.stitch-x.is-seen,
-.stitch-shine.is-seen {
-  animation: brush 0.5s ease-out forwards;
+@keyframes stitch-sew {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 /* Stamp card: a shop-style point card, one hanko per thing done */
@@ -2287,35 +2263,82 @@ a.lang-option:focus-visible {
     0 22px 44px -22px rgb(0 0 0 / 0.7);
   transform: rotate(-0.6deg);
 }
-/* the red band across the top, like a shop's point card */
+/* the shop's noren: three indigo panels hanging from a wooden rod */
+.noren {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 0.55rem 1.25rem 0;
+}
+.noren::before {
+  content: "";
+  position: absolute;
+  inset: 0.35rem 0.6rem auto;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background: linear-gradient(#a7774a, #7a5230);
+}
+.noren-panel {
+  display: grid;
+  place-items: center;
+  height: 3.6rem;
+  border-radius: 0 0 4px 4px;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.04) 0 2px, transparent 2px 5px), #33406a;
+  color: #fbf6ea;
+  font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 1.6rem;
+  transform-origin: 50% 0;
+  transition: transform 0.4s;
+}
+.stamp-card:hover .noren-panel:nth-child(odd) {
+  transform: skewX(-3deg);
+}
+.stamp-card:hover .noren-panel:nth-child(even) {
+  transform: skewX(3deg);
+}
 .stamp-card-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding: 0.85rem clamp(1rem, 4vw, 2rem);
-  background: #c8352e;
-  color: #fbf6ea;
+  padding: 1rem clamp(1rem, 4vw, 2rem) 0;
 }
 .stamp-card-title {
   font-family: Audrey_Bold, "Zen Maru Gothic", serif;
   font-size: 1.1rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+  color: #33406a;
+}
+:lang(ja) .stamp-card-title {
+  letter-spacing: 0.06em;
+}
+@media (max-width: 767px) {
+  .stamp-card-head {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .stamp-card-title {
+    font-size: 1rem;
+  }
 }
 .stamp-card-count {
-  padding: 0.15rem 0.6rem;
+  padding: 0.15rem 0.65rem;
   border-radius: 9999px;
-  background: #fbf6ea;
-  color: #c8352e;
+  background: #33406a;
+  color: #fbf6ea;
   font-family: Audrey_Bold, "Zen Maru Gothic", serif;
   font-size: 0.85rem;
   letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 .stamp-grid {
   padding: 1.5rem clamp(1rem, 4vw, 2rem) 1.75rem;
   display: grid;
-  gap: 1.25rem 0.75rem;
+  gap: 1.5rem 0;
   grid-template-columns: repeat(2, 1fr);
 }
 @media (min-width: 768px) {
@@ -2324,6 +2347,7 @@ a.lang-option:focus-visible {
   }
 }
 .stamp-slot {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2336,8 +2360,8 @@ a.lang-option:focus-visible {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: 2.5px dashed rgb(107 74 58 / 0.6);
-  background: rgb(255 255 255 / 0.5);
+  border: 2.5px dashed var(--dango-edge, rgb(107 74 58 / 0.6));
+  background: color-mix(in srgb, var(--dango, #fff) 35%, #fffdf7);
   cursor: pointer;
 }
 .stamp-number {
@@ -2353,6 +2377,34 @@ a.lang-option:focus-visible {
   color: #fbf6ea;
   font-family: Audrey_Bold, "Zen Maru Gothic", serif;
   font-size: 0.8rem;
+}
+/* each row of dango sits on a bamboo skewer */
+.stamp-slot::before {
+  content: "";
+  position: absolute;
+  top: 2.85rem;
+  left: 0;
+  right: 0;
+  height: 0.3rem;
+  background: #c9a46a;
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.15);
+}
+.stamp-circle.dango-0 {
+  --dango: #f2a7b8;
+  --dango-edge: #c9748a;
+}
+.stamp-circle.dango-1 {
+  --dango: #fbf6ea;
+  --dango-edge: #a89a84;
+}
+.stamp-circle.dango-2 {
+  --dango: #9cc59a;
+  --dango-edge: #5f8a5c;
+}
+.stamp-slot.is-done .stamp-circle {
+  border-style: solid;
+  background:
+    radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.65), transparent 45%), var(--dango);
 }
 .stamp-ghost {
   font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
@@ -2424,15 +2476,17 @@ a.lang-option:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kakizome-stroke,
-  .stitch-x,
-  .stitch-shine {
+  .kakizome-stroke {
     animation: none;
     stroke-dashoffset: 0;
   }
   .kakizome-hanko {
     animation: none;
     opacity: 0.9;
+  }
+  .stitch-fill.is-seen {
+    animation: none;
+    clip-path: none;
   }
   .verse {
     animation: none;

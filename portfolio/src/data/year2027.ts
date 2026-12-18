@@ -159,8 +159,8 @@ export const HABITS: Habit[] = [
     id: "bible",
     icon: "📖",
     title: { en: "Intensive Bible study, book by book", ja: "聖書を一書ずつ、じっくり学ぶ" },
-    every: { en: "four books a quarter", ja: "3か月に4書" },
-    target: 16,
+    every: { en: "one book a quarter", ja: "3か月に1書" },
+    target: 4,
     done: [],
   },
 ];

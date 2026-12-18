@@ -394,21 +394,12 @@ const SamplerRow = ({ habit, index, seen }: { habit: Habit; index: number; seen:
               title={date ? t.year.stitchDone(shortDate(date, locale)) : t.year.stitchOpen}
             >
               {date && (
-                <svg viewBox="0 0 10 10" aria-hidden="true">
-                  <path
-                    d="M2 2 8 8M8 2 2 8"
-                    stroke={color}
-                    className={seen ? "stitch-x is-seen" : "stitch-x"}
-                    style={{ animationDelay: `${i * 0.06}s` }}
-                    pathLength={1}
-                  />
-                  <path
-                    d="M2.4 2.6 7.6 7.8M7.6 2.6 2.4 7.8"
-                    className={seen ? "stitch-shine is-seen" : "stitch-shine"}
-                    style={{ animationDelay: `${i * 0.06}s` }}
-                    pathLength={1}
-                  />
-                </svg>
+                // A patch of little cross stitches filling the box, sewn left to right.
+                <span
+                  aria-hidden="true"
+                  className={seen ? "stitch-fill is-seen" : "stitch-fill"}
+                  style={{ backgroundColor: color, animationDelay: `${i * 0.08}s` }}
+                />
               )}
             </li>
           );
@@ -452,7 +443,7 @@ const StampSlot = ({ wish, index, seen }: { wish: Wish; index: number; seen: boo
     <li className={wish.done ? "stamp-slot is-done" : "stamp-slot"}>
       <button
         type="button"
-        className="stamp-circle"
+        className={`stamp-circle dango-${index % 3}`}
         aria-label={`${wish.title[locale]}: ${date ? t.year.stampDone(date) : t.year.stampOpen}`}
         onClick={() => setPresses((n) => n + 1)}
       >
@@ -487,6 +478,14 @@ export const StampCard = () => {
   const done = WISHES.filter((w) => w.done).length;
   return (
     <div ref={ref} className="stamp-card">
+      {/* the shop's noren curtain: だ・ん・ご */}
+      <div className="noren" aria-hidden="true">
+        {["だ", "ん", "ご"].map((k) => (
+          <span key={k} className="noren-panel">
+            {k}
+          </span>
+        ))}
+      </div>
       <div className="stamp-card-head">
         <span className="stamp-card-title">{t.year.cardTitle}</span>
         <span className="stamp-card-count">{t.year.cardCount(done, WISHES.length)}</span>
