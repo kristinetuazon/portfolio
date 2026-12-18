@@ -336,11 +336,14 @@ const en = {
     sub: "a new year, written down",
     kakizomeLabel: "Kakizome, the first brush writing of the year",
     kakizomeNote: "my word for the year",
+    versesLabel: "Verses of the year",
     goalsTitle: "big goals",
-    goalsSub: "a daruma gets its first eye when you make a wish, and its second when it comes true",
-    goalDone: "done",
-    goalOpen: "in progress",
-    poke: "Poke the daruma",
+    goalsSub:
+      "a pot for each goal: seed, sprout, bud, and a bloom when it's done. Tap one to water it",
+    stages: ["seed", "sprout", "bud", "in bloom"],
+    blooms: (n: number, of: number) => `${n} of ${of} in bloom`,
+    goalDone: (date: string) => `in bloom · ${date}`,
+    water: (title: string) => `Water the plant for: ${title}`,
     habitsTitle: "every so often",
     habitsSub: "one stitch each time",
     months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -356,7 +359,8 @@ const en = {
     yearDuring: (pct: number) => `${pct}% of 2027 gone`,
     yearAfter: "2027 is done",
     tally: (done: number, total: number) => `${done} of ${total} done`,
-    credit: "Brush strokes from KanjiVG by Ulrich Apel (CC BY-SA 3.0).",
+    credit:
+      "Brush strokes from KanjiVG by Ulrich Apel (CC BY-SA 3.0). Scripture: Psalm 16:11 from the ESV; Nehemiah 8:10 and Psalm 126:3 from the NIV.",
   },
 };
 
@@ -693,11 +697,14 @@ const ja: Dict = {
     sub: "あたらしい一年を、書きとめて",
     kakizomeLabel: "書き初め",
     kakizomeNote: "今年の一字",
+    versesLabel: "今年のみことば",
     goalsTitle: "大きな目標",
-    goalsSub: "願いをかけて片目、かなったらもう片方の目を入れるだるま",
-    goalDone: "達成",
-    goalOpen: "とりくみ中",
-    poke: "だるまをつつく",
+    goalsSub:
+      "目標ごとに、ひと鉢。たね、芽、つぼみ、そしてできたら花がさく。鉢をタップして水やりしてね",
+    stages: ["たね", "芽", "つぼみ", "満開"],
+    blooms: (n: number, of: number) => `${of}本中${n}本さいた`,
+    goalDone: (date: string) => `満開 · ${date}`,
+    water: (title: string) => `水やり：${title}`,
     habitsTitle: "ときどき、つづけること",
     habitsSub: "一回ごとに、ひと針",
     months: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
@@ -713,7 +720,7 @@ const ja: Dict = {
     yearDuring: (pct: number) => `2027年、${pct}%すぎました`,
     yearAfter: "2027年、おしまい",
     tally: (done: number, total: number) => `${total}こ中${done}こ達成`,
-    credit: "筆順データ：KanjiVG（Ulrich Apel、CC BY-SA 3.0）",
+    credit: "筆順データ：KanjiVG（Ulrich Apel、CC BY-SA 3.0）。聖句は口語訳聖書より。",
   },
 };
 

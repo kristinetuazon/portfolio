@@ -2,7 +2,7 @@ import { type NextPage } from "next";
 import Head from "next/head";
 import Link from "next/link";
 import Seo from "../components/Seo";
-import { DarumaGoals, Kakizome, Sampler, StampCard, YearSkewer } from "../components/NewYear";
+import { Garden, Kakizome, Sampler, StampCard, Verses, YearSkewer } from "../components/NewYear";
 import { useLocale, useT } from "../i18n";
 import { ogImage } from "../lib/site";
 
@@ -46,6 +46,7 @@ const Year2027: NextPage = () => {
         <h1 className="mt-2 font-heading text-5xl uppercase tracking-widest text-white">2027</h1>
 
         <Kakizome />
+        <Verses />
         <YearSkewer />
 
         <section className="year-section" aria-labelledby="goals-title">
@@ -53,7 +54,7 @@ const Year2027: NextPage = () => {
             {t.year.goalsTitle}
           </h2>
           <p className="year-sub">{t.year.goalsSub}</p>
-          <DarumaGoals />
+          <Garden />
         </section>
 
         <section className="year-section" aria-labelledby="habits-title">

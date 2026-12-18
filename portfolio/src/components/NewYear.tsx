@@ -5,6 +5,7 @@ import {
   BIG_GOALS,
   HABITS,
   KAKIZOME,
+  VERSES,
   WISHES,
   YEAR,
   type BigGoal,
@@ -102,232 +103,241 @@ export const Kakizome = () => {
   );
 };
 
-// --- Daruma -------------------------------------------------------------------
-
-/**
- * Each goal gets its own daruma: a colour (coloured daruma carry their own
- * wishes) and a little prop. White for prayer, blue for study, pink for
- * the people close to me, purple for writing.
- */
-type Look = { body: string; edge: string; face: string; trim: string; prop: string };
-const LOOKS: Record<string, Look> = {
-  prayer: { body: "#f3ede2", edge: "#c9bca6", face: "#fffdf7", trim: "#c9a040", prop: "hands" },
-  research: { body: "#4f7cae", edge: "#34597f", face: "#fbf6ea", trim: "#e3b24f", prop: "glasses" },
-  listen: { body: "#e58fa6", edge: "#b9627b", face: "#fbf6ea", trim: "#d9a640", prop: "ear" },
-  write: { body: "#8a5a9e", edge: "#63407a", face: "#fbf6ea", trim: "#e3b24f", prop: "pencil" },
+/** The verses of the year, under the kakizome. */
+export const Verses = () => {
+  const t = useT();
+  const locale = useLocale();
+  return (
+    <section className="verses" aria-label={t.year.versesLabel}>
+      {VERSES.map((v, i) => (
+        <blockquote
+          key={v.ref.en}
+          className="verse"
+          style={{ animationDelay: `${4.2 + i * 0.35}s` }}
+        >
+          <p className="verse-text">{v.text[locale]}</p>
+          <cite className="verse-ref">{v.ref[locale]}</cite>
+        </blockquote>
+      ))}
+    </section>
+  );
 };
-const RED: Look = { body: "#c8352e", edge: "#8f2220", face: "#fbf6ea", trim: "#d9a640", prop: "" };
 
-const Prop = ({ kind, look }: { kind: string; look: Look }) => {
-  switch (kind) {
-    case "hands":
-      return (
-        <g className="daruma-prop">
-          <path d="M50 72c-6 5-8 16-5 28h5Z" fill="#f6d2b8" stroke="#b98a6a" strokeWidth="1.3" />
-          <path d="M50 72c6 5 8 16 5 28h-5Z" fill="#f6d2b8" stroke="#b98a6a" strokeWidth="1.3" />
-        </g>
-      );
-    case "glasses":
-      return (
-        <g className="daruma-prop" fill="rgb(255 255 255 / 0.15)" stroke="#2b2129" strokeWidth="2">
-          <circle cx="39" cy="43" r="11" />
-          <circle cx="61" cy="43" r="11" />
-          <path d="M28 41l-5-3M72 41l5-3" fill="none" strokeLinecap="round" />
-        </g>
-      );
-    case "ear":
-      return (
-        <g className="daruma-prop">
-          <path
-            d="M86 32c13-5 21 10 14 22c-4 7-9 8-13 3"
-            fill="#f6c0cd"
-            stroke={look.edge}
-            strokeWidth="1.6"
-          />
-          <path d="M90 38c7-1 8 9 3 13" fill="none" stroke={look.edge} strokeWidth="1.3" />
-          <path
-            d="M105 36q5 7 0 14M110 31q8 12 0 24"
-            fill="none"
-            stroke={look.trim}
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            className="daruma-sound"
-          />
-        </g>
-      );
-    case "pencil":
-      return (
-        <g className="daruma-prop" transform="rotate(32 84 80)">
-          <rect x="80" y="52" width="8" height="6" rx="1.5" fill="#f2a7b8" />
-          <rect
-            x="80"
-            y="58"
-            width="8"
-            height="28"
-            fill="#f2c14e"
-            stroke="#b58a2a"
-            strokeWidth="1"
-          />
-          <path d="M80 86h8l-4 10Z" fill="#f3d9b0" stroke="#b58a2a" strokeWidth="1" />
-          <path d="M82.6 92h2.8l-1.4 4Z" fill="#2b2129" />
-        </g>
-      );
-    default:
-      return null;
+// --- Garden -------------------------------------------------------------------
+
+type Flower = { petals: string; middle: string; count: number };
+/** A flower for each goal; the research pot has three stems, one per topic. */
+const FLOWERS: Record<string, Flower[]> = {
+  prayer: [{ petals: "#fbf6ea", middle: "#e3b24f", count: 6 }],
+  research: [
+    { petals: "#7aa2d6", middle: "#fbf6ea", count: 5 },
+    { petals: "#b79ad8", middle: "#fbf6ea", count: 5 },
+    { petals: "#f2c14e", middle: "#c2711f", count: 5 },
+  ],
+  listen: [{ petals: "#f2a7b8", middle: "#e3b24f", count: 8 }],
+  write: [{ petals: "#f2c14e", middle: "#7a4a24", count: 12 }],
+};
+const DEFAULT_FLOWER: Flower[] = [{ petals: "#dd8e58", middle: "#fbf6ea", count: 6 }];
+
+/** 0 seed, 1 sprout, 2 bud, 3 bloom. */
+const stageOf = (x: { stage?: number; done?: string }) => (x.done ? 3 : (x.stage ?? 0));
+
+/** One stem from the soil at (x, 96), leaning by `lean` degrees, grown to `stage`. */
+const Stem = ({
+  x,
+  lean,
+  stage,
+  flower,
+  small,
+}: {
+  x: number;
+  lean: number;
+  stage: number;
+  flower: Flower;
+  small?: boolean;
+}) => {
+  if (stage === 0) {
+    // A seed just pressed into the soil, with a marker stick saying what's planted.
+    return (
+      <g className="plant-stem">
+        <ellipse cx={x} cy={90.5} rx={2.8} ry={2} className="plant-seed" />
+        {!small && (
+          <g className="plant-marker">
+            <path d="M66 92V70" />
+            <rect x="60" y="62" width="12" height="9" rx="1.5" />
+            <circle cx="66" cy="66.5" r="2.4" fill={flower.petals} />
+          </g>
+        )}
+      </g>
+    );
   }
+  const top = stage === 1 ? 80 : small ? 44 : 38;
+  const head = small ? 0.75 : 1;
+  return (
+    <g
+      className="plant-stem"
+      transform={`rotate(${lean} ${x} 96)`}
+      style={{ transformOrigin: `${x}px 96px` }}
+    >
+      <path
+        d={`M${x} 96C${x - 2} ${(96 + top) / 2} ${x + 2} ${top + 8} ${x} ${top}`}
+        className="plant-line"
+      />
+      {/* leaves */}
+      <path
+        d={`M${x} ${stage === 1 ? 84 : 78}c-9-1-13-7-13-11c7 0 12 4 13 11Z`}
+        className="plant-leaf"
+      />
+      <path
+        d={`M${x} ${stage === 1 ? 82 : 70}c9-2 12-8 12-12c-7 1-11 5-12 12Z`}
+        className="plant-leaf"
+      />
+      {stage === 2 && (
+        <g transform={`translate(${x} ${top}) scale(${head})`}>
+          <path d="M0 2c-5-3-5-12 0-16c5 4 5 13 0 16Z" fill={flower.petals} className="plant-bud" />
+          <path
+            d="M0 3c-4-1-6-5-6-7c3 0 5 2 6 7Zm0 0c4-1 6-5 6-7c-3 0-5 2-6 7Z"
+            className="plant-leaf"
+          />
+        </g>
+      )}
+      {stage === 3 && (
+        <g transform={`translate(${x} ${top}) scale(${head})`} className="plant-flower">
+          {Array.from({ length: flower.count }, (_, i) => (
+            <ellipse
+              key={i}
+              cx={0}
+              cy={-8}
+              rx={flower.count > 8 ? 2.6 : 4.2}
+              ry={8}
+              transform={`rotate(${(360 / flower.count) * i})`}
+              fill={flower.petals}
+              className="plant-petal"
+            />
+          ))}
+          <circle r={flower.count > 8 ? 5.5 : 3.8} fill={flower.middle} />
+        </g>
+      )}
+    </g>
+  );
 };
 
-const DarumaSvg = ({ done, look }: { done: boolean; look: Look }) => (
-  <svg viewBox="-12 0 126 112" className="daruma-svg" aria-hidden="true">
-    <path
-      d="M50 6C24 6 10 30 10 58c0 30 16 46 40 46s40-16 40-46C90 30 76 6 50 6Z"
-      fill={look.body}
-      stroke={look.edge}
-      strokeWidth="1.5"
-    />
-    <ellipse
-      cx="50"
-      cy="44"
-      rx="27"
-      ry="23"
-      fill={look.face}
-      stroke={look.edge}
-      strokeWidth="0.6"
-    />
-    <path d="M30 30q8-7 16-1M54 29q8-6 16 1" className="daruma-gold" stroke={look.trim} />
-    <path d="M34 58q4 6 8 2q4 6 8 0q4 6 8 0q4 4 8-2" className="daruma-gold" stroke={look.trim} />
-    {/* blush, when poked */}
-    <ellipse cx="28" cy="53" rx="5" ry="3" className="daruma-blush" />
-    <ellipse cx="72" cy="53" rx="5" ry="3" className="daruma-blush" />
-    {/* eyes: the left is painted the day you make the wish */}
-    <circle cx="39" cy="43" r="8" className="daruma-eye" />
-    <circle cx="61" cy="43" r="8" className="daruma-eye" />
-    <g className="daruma-pupils">
-      <circle cx="39" cy="43" r="4.6" className="daruma-pupil" />
-      {done && <circle cx="61" cy="43" r="4.6" className="daruma-pupil is-new" />}
-    </g>
-    {look.prop !== "hands" && (
-      <text x="50" y="91" textAnchor="middle" className="daruma-belly" fill={look.trim}>
-        福
-      </text>
-    )}
-    <Prop kind={look.prop} look={look} />
-  </svg>
-);
+const PlantSvg = ({ goal }: { goal: BigGoal }) => {
+  const flowers = FLOWERS[goal.id] ?? DEFAULT_FLOWER;
+  const stems = goal.parts
+    ? goal.parts.map((p, i) => ({
+        x: 38 + i * 12,
+        lean: (i - 1) * 12,
+        stage: stageOf(p),
+        flower: flowers[i % flowers.length]!,
+        small: true,
+      }))
+    : [{ x: 50, lean: 0, stage: stageOf(goal), flower: flowers[0]!, small: false }];
+  return (
+    <svg viewBox="0 16 100 114" className="plant-svg" aria-hidden="true">
+      <g className="plant-stems">
+        {stems.map((st, i) => (
+          <Stem key={i} {...st} />
+        ))}
+      </g>
+      {/* pot */}
+      <path d="M26 96h48l-6 30H32Z" className="plant-pot" />
+      <rect x="23" y="92" width="54" height="8" rx="2" className="plant-rim" />
+      <ellipse cx="50" cy="93" rx="23" ry="2.6" className="plant-soil" />
+    </svg>
+  );
+};
 
-/** Where a drag on each daruma started, and whether it has moved yet. */
-const drags = new WeakMap<Element, { x: number; moved: boolean }>();
-
-const Daruma = ({ goal }: { goal: BigGoal }) => {
+const Plant = ({ goal }: { goal: BigGoal }) => {
   const t = useT();
   const locale = useLocale();
   const root = useRef<HTMLLIElement>(null);
-  const done = Boolean(goal.done);
-  const look = LOOKS[goal.id] ?? RED;
+  const stage = stageOf(goal);
 
   const { contextSafe } = useGSAP(
     () => {
       if (reducedMotion()) return;
-      // The painted eye watches the pointer.
-      const svg = root.current?.querySelector<SVGSVGElement>(".daruma-svg");
-      const pupils = root.current?.querySelector(".daruma-pupils");
-      if (!svg || !pupils) return;
-      const toX = gsap.quickTo(pupils, "x", { duration: 0.35, ease: "power3" });
-      const toY = gsap.quickTo(pupils, "y", { duration: 0.35, ease: "power3" });
-      const look = (e: PointerEvent) => {
-        const box = svg.getBoundingClientRect();
-        const dx = e.clientX - (box.left + box.width * 0.48);
-        const dy = e.clientY - (box.top + box.height * 0.39);
-        const len = Math.hypot(dx, dy) || 1;
-        const reach = Math.min(1, len / 240) * 2.6;
-        toX((dx / len) * reach);
-        toY((dy / len) * reach);
-      };
-      window.addEventListener("pointermove", look, { passive: true });
-      return () => window.removeEventListener("pointermove", look);
+      // Plants grow up out of the soil the first time you scroll to them.
+      gsap.from(".plant-stem", {
+        scaleY: 0,
+        duration: 1.1,
+        ease: "back.out(1.4)",
+        stagger: 0.15,
+        scrollTrigger: { trigger: root.current, start: "top 85%" },
+      });
     },
     { scope: root },
   );
 
-  /** A poke: it rocks, blushes, and settles. */
-  const poke = contextSafe(() => {
+  /** Watering: a few drops fall into the pot, and the plant sways. */
+  const water = contextSafe((e: React.MouseEvent<HTMLButtonElement>) => {
     if (reducedMotion()) return;
-    gsap
-      .timeline()
-      .to(".daruma-wobble", { rotation: -20, duration: 0.14, ease: "power2.out" })
-      .to(".daruma-wobble", { rotation: 0, duration: 1.5, ease: "elastic.out(1.1, 0.25)" });
-    gsap
-      .timeline()
-      .to(".daruma-blush", { opacity: 0.75, duration: 0.2 })
-      .to(".daruma-blush", { opacity: 0, duration: 0.6, delay: 1 });
-  });
-
-  // Drag it over; let go and it rights itself, the way daruma always do.
-  const onDown = contextSafe((e: React.PointerEvent<HTMLButtonElement>) => {
-    drags.set(e.currentTarget, { x: e.clientX, moved: false });
-    e.currentTarget.setPointerCapture(e.pointerId);
-    gsap.killTweensOf(".daruma-wobble");
-  });
-  const onMove = contextSafe((e: React.PointerEvent<HTMLButtonElement>) => {
-    const drag = drags.get(e.currentTarget);
-    if (!drag) return;
-    const dx = e.clientX - drag.x;
-    if (Math.abs(dx) > 4) drag.moved = true;
-    if (drag.moved && !reducedMotion()) {
-      gsap.set(".daruma-wobble", { rotation: Math.max(-85, Math.min(85, dx * 0.7)) });
+    const sky = e.currentTarget.querySelector(".plant-rain");
+    if (!sky) return;
+    for (let i = 0; i < 6; i++) {
+      const drop = document.createElement("span");
+      drop.className = "plant-drop";
+      sky.appendChild(drop);
+      gsap.fromTo(
+        drop,
+        { x: gsap.utils.random(-28, 28), y: -10, opacity: 0 },
+        {
+          y: gsap.utils.random(70, 95),
+          opacity: 1,
+          duration: gsap.utils.random(0.45, 0.65),
+          ease: "power2.in",
+          delay: i * 0.07,
+          onComplete: () => drop.remove(),
+        },
+      );
     }
-  });
-  const onUp = contextSafe((e: React.PointerEvent<HTMLButtonElement>) => {
-    const drag = drags.get(e.currentTarget);
-    if (!drag) return;
-    drags.delete(e.currentTarget);
-    const moved = drag.moved;
-    if (!moved) return poke();
-    gsap.to(".daruma-wobble", { rotation: 0, duration: 1.8, ease: "elastic.out(1.2, 0.3)" });
     gsap
-      .timeline()
-      .to(".daruma-blush", { opacity: 0.75, duration: 0.2 })
-      .to(".daruma-blush", { opacity: 0, duration: 0.6, delay: 1.2 });
+      .timeline({ delay: 0.4 })
+      .to(".plant-stems", { rotation: 6, svgOrigin: "50 96", duration: 0.2, ease: "power2.out" })
+      .to(".plant-stems", {
+        rotation: 0,
+        svgOrigin: "50 96",
+        duration: 1.4,
+        ease: "elastic.out(1.1, 0.3)",
+      });
   });
 
   return (
-    <li ref={root} className={done ? "daruma is-done" : "daruma"}>
+    <li ref={root} className={stage === 3 ? "plant is-bloom" : "plant"}>
       <button
         type="button"
-        className="daruma-btn"
-        aria-label={t.year.poke}
-        onPointerDown={onDown}
-        onPointerMove={onMove}
-        onPointerUp={onUp}
-        onPointerCancel={onUp}
-        // Keyboard presses arrive as clicks with no pointer behind them.
-        onClick={(e) => e.detail === 0 && poke()}
+        className="plant-btn"
+        aria-label={t.year.water(goal.title[locale])}
+        onClick={water}
       >
-        <span className="daruma-wobble">
-          <DarumaSvg done={done} look={look} />
-        </span>
+        <span className="plant-rain" aria-hidden="true" />
+        <PlantSvg goal={goal} />
       </button>
-      <h3 className="daruma-title">{goal.title[locale]}</h3>
+      <h3 className="plant-title">{goal.title[locale]}</h3>
       {goal.parts && (
-        <ul className="daruma-parts">
+        <ul className="plant-parts">
           {goal.parts.map((p) => (
             <li key={p.id} className={p.done ? "is-done" : undefined}>
-              <span aria-hidden="true">{p.done ? "◉" : "○"}</span> {p.title[locale]}
+              <span aria-hidden="true">{p.done ? "✿" : "·"}</span> {p.title[locale]}
             </li>
           ))}
         </ul>
       )}
-      <p className="daruma-state">
-        {done ? `${t.year.goalDone} · ${shortDate(goal.done!, locale)}` : t.year.goalOpen}
+      <p className="plant-state">
+        {goal.done
+          ? t.year.goalDone(shortDate(goal.done, locale))
+          : goal.parts
+            ? t.year.blooms(goal.parts.filter((p) => p.done).length, goal.parts.length)
+            : t.year.stages[stage]}
       </p>
     </li>
   );
 };
 
-export const DarumaGoals = () => (
-  <ul className="daruma-row">
+export const Garden = () => (
+  <ul className="garden">
     {BIG_GOALS.map((g) => (
-      <Daruma key={g.id} goal={g} />
+      <Plant key={g.id} goal={g} />
     ))}
   </ul>
 );

@@ -2,10 +2,11 @@
  * Kristine's 2027: the word for the year, big goals, things that repeat, and
  * one-off things to do. This is the only file to edit through the year.
  *
- * - Big goal done: set `done` to the date ("2027-06-01"). The daruma gets its second eye.
- * - Research topic done: set that topic's `done` to the date.
+ * - Big goals are plants. Move `stage` along as it grows: 0 seed, 1 sprout, 2 bud.
+ *   When it's done, set `done` to the date ("2027-06-01") and it blooms.
+ * - Research topics are three stems in one pot: each has its own `stage` and `done`.
  * - Something that repeats: add the date to `done` each time. Each date is one stitch.
- * - One-off done: set `done` to the date, and add a `note` for the back of the ema if you like.
+ * - One-off done: set `done` to the date; it gets a hanko on the stamp card. A `note` shows under it.
  */
 
 export type Text = { en: string; ja: string };
@@ -15,10 +16,39 @@ export const YEAR = 2027;
 /** Kakizome, the first calligraphy of the year. */
 export const KAKIZOME = { kanji: "喜", word: { en: "joy", ja: "よろこび" } as Text };
 
+/** 0 seed, 1 sprout, 2 bud. A `done` date means it's in bloom. */
+export type Stage = 0 | 1 | 2;
+
+/** Verses of the year, under the kakizome. Japanese from the 口語訳 (Colloquial Japanese, 1955). */
+export const VERSES: { ref: Text; text: Text }[] = [
+  {
+    ref: { en: "Psalm 16:11", ja: "詩篇 16:11" },
+    text: {
+      en: "You make known to me the path of life; in your presence there is fullness of joy; at your right hand are pleasures forevermore.",
+      ja: "あなたはいのちの道をわたしに示される。あなたの前には満ちあふれる喜びがあり、あなたの右には、とこしえにもろもろの楽しみがある。",
+    },
+  },
+  {
+    ref: { en: "Nehemiah 8:10", ja: "ネヘミヤ記 8:10" },
+    text: {
+      en: "Do not grieve, for the joy of the LORD is your strength.",
+      ja: "憂えてはならない。主を喜ぶことはあなたがたの力です。",
+    },
+  },
+  {
+    ref: { en: "Psalm 126:3", ja: "詩篇 126:3" },
+    text: {
+      en: "The LORD has done great things for us, and we are filled with joy.",
+      ja: "主はわれらのために大いなる事をなされたので、われらは喜んだ。",
+    },
+  },
+];
+
 export type BigGoal = {
   id: string;
   title: Text;
-  parts?: { id: string; title: Text; done?: string }[];
+  stage?: Stage;
+  parts?: { id: string; title: Text; stage?: Stage; done?: string }[];
   done?: string;
 };
 
