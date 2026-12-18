@@ -20,7 +20,7 @@ Nav Has An Onigiri For Every Section
     Get Element Count    .rice-btn    ==    6
     Get Attribute    .rice-btn >> nth=0    data-section    ==    hi
     Get Attribute    .rice-btn >> nth=5    data-section    ==    contact
-    Text Should Contain    .rice-blog    mailbox
+    Text Should Contain    .rice-blog:not(.rice-year)    mailbox
 
 Clicking An Onigiri Goes To Its Section
     [Tags]    nav
