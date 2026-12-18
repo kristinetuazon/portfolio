@@ -234,6 +234,13 @@ const OnigiriNav = () => {
         </span>
         <span className="rice-label">{t.nav.mailbox}</span>
       </Link>
+      {/* Goals for the new year, behind a teapot. */}
+      <Link href="/2027" className="rice-blog rice-year" aria-label={t.nav.year}>
+        <span className="rice-blog-icon" aria-hidden="true">
+          🫖
+        </span>
+        <span className="rice-label">{t.nav.year}</span>
+      </Link>
     </nav>
   );
 };

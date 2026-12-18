@@ -116,5 +116,5 @@ The Postcard Arrives Picture Side Up And Turns Over
 The Mailbox Link Is A Post Box
     [Tags]    nav
     Open Site
-    Text Should Contain    .rice-blog-icon    📮
-    Get Attribute    .rice-blog    aria-label    ==    mailbox
+    Text Should Contain    .rice-blog:not(.rice-year) .rice-blog-icon    📮
+    Get Attribute    .rice-blog:not(.rice-year)    aria-label    ==    mailbox

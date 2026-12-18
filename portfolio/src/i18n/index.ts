@@ -25,6 +25,7 @@ const en = {
     offhours: "Off hours",
     contact: "Contact",
     mailbox: "mailbox",
+    year: "2027",
     sections: "Sections",
   },
   intro: {
@@ -327,6 +328,40 @@ const en = {
     home: "Back to the start",
     mailbox: "Read the mailbox",
   },
+  year: {
+    metaTitle: "2027 · goals and things to do · kristineCodes;",
+    metaDescription:
+      "Kristine's 2027: a word for the year, big goals, things to do every month, and a few things to try for the first time.",
+    home: "kristineCodes;",
+    sub: "a new year, written down",
+    kakizomeLabel: "Kakizome, the first brush writing of the year",
+    kakizomeNote: "my word for the year",
+    versesLabel: "Verses of the year",
+    goalsTitle: "big goals",
+    goalsSub:
+      "a pot for each goal: seed, sprout, bud, and a bloom when it's done. Tap one to water it",
+    stages: ["seed", "sprout", "bud", "in bloom"],
+    blooms: (n: number, of: number) => `${n} of ${of} in bloom`,
+    goalDone: (date: string) => `in bloom · ${date}`,
+    water: (title: string) => `Water the plant for: ${title}`,
+    habitsTitle: "every so often",
+    habitsSub: "one stitch each time",
+    months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    stitchDone: (date: string) => `done ${date}`,
+    stitchOpen: "not yet",
+    wishesTitle: "things to do",
+    wishesSub: "a dango shop stamp card: one hanko for each thing I get to do",
+    cardTitle: "2027 dango stamp card",
+    cardCount: (done: number, total: number) => `${done} / ${total} stamped`,
+    stampDone: (date: string) => `stamped ${date}`,
+    stampOpen: "not yet",
+    yearBefore: (days: number) => `2027 starts in ${days} ${days === 1 ? "day" : "days"}`,
+    yearDuring: (pct: number) => `${pct}% of 2027 gone`,
+    yearAfter: "2027 is done",
+    tally: (done: number, total: number) => `${done} of ${total} done`,
+    credit:
+      "Brush strokes from KanjiVG by Ulrich Apel (CC BY-SA 3.0). Scripture: Psalm 16:11 from the ESV; Nehemiah 8:10 and Psalm 126:3 from the NIV.",
+  },
 };
 
 export type Dict = typeof en;
@@ -347,6 +382,7 @@ const ja: Dict = {
     offhours: "おやすみの日",
     contact: "おたより",
     mailbox: "ポスト",
+    year: "2027",
     sections: "セクション",
   },
   intro: {
@@ -652,6 +688,40 @@ const ja: Dict = {
     text: "ここにあったものは、だれかのお昼ごはんになったみたい。",
     home: "トップへもどる",
     mailbox: "お手紙を読む",
+  },
+  year: {
+    metaTitle: "2027年の目標とやりたいこと · kristineCodes;",
+    metaDescription:
+      "クリスティンの2027年。今年の一字、大きな目標、毎月つづけること、はじめて挑戦したいこと。",
+    home: "kristineCodes;",
+    sub: "あたらしい一年を、書きとめて",
+    kakizomeLabel: "書き初め",
+    kakizomeNote: "今年の一字",
+    versesLabel: "今年のみことば",
+    goalsTitle: "大きな目標",
+    goalsSub:
+      "目標ごとに、ひと鉢。たね、芽、つぼみ、そしてできたら花がさく。鉢をタップして水やりしてね",
+    stages: ["たね", "芽", "つぼみ", "満開"],
+    blooms: (n: number, of: number) => `${of}本中${n}本さいた`,
+    goalDone: (date: string) => `満開 · ${date}`,
+    water: (title: string) => `水やり：${title}`,
+    habitsTitle: "ときどき、つづけること",
+    habitsSub: "一回ごとに、ひと針",
+    months: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
+    stitchDone: (date: string) => `${date} できた`,
+    stitchOpen: "まだ",
+    wishesTitle: "やりたいこと",
+    wishesSub: "だんご屋さんのスタンプカード。ひとつできたら、はんこをひとつ",
+    cardTitle: "2027 だんごスタンプカード",
+    cardCount: (done: number, total: number) => `${done} / ${total} こ`,
+    stampDone: (date: string) => `${date} に押した`,
+    stampOpen: "まだ",
+    yearBefore: (days: number) => `2027年まで、あと${days}日`,
+    yearDuring: (pct: number) => `2027年、${pct}%すぎました`,
+    yearAfter: "2027年、おしまい",
+    tally: (done: number, total: number) => `${total}こ中${done}こ達成`,
+    credit:
+      "筆順データ：KanjiVG（Ulrich Apel、CC BY-SA 3.0）。聖書 新改訳2017©2017 新日本聖書刊行会。",
   },
 };
 

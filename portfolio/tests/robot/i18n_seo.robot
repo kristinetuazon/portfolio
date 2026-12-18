@@ -21,7 +21,7 @@ Japanese Home Page Is In Japanese
     Text Should Contain    \#about    すべては、この一行から
     Text Should Contain    \#projects h2    作品たち
     Text Should Contain    \#projects    断捨離アプリ
-    Text Should Contain    .rice-blog    ポスト
+    Text Should Contain    .rice-blog:not(.rice-year)    ポスト
 
 Japanese Image Descriptions Are In Japanese
     [Documentation]    Screen readers read the alt text, so it is translated too.
@@ -55,7 +55,7 @@ Japanese Mailbox Links Go To The English Letters
     [Documentation]    The letters are only written in English.
     [Tags]    i18n    redirects
     Open Site    /ja
-    Get Attribute    .rice-blog    href    ==    /mailbox
+    Get Attribute    .rice-blog:not(.rice-year)    href    ==    /mailbox
     Open Site    /ja/mailbox/why-programming
     Get Url    ==    ${BASE_URL}/mailbox/why-programming
 
