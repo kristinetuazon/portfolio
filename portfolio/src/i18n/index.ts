@@ -46,10 +46,10 @@ const en = {
     tagline: "full stack, with a tester's eye",
     blurbBefore: "Lazuli is a Japanese SaaS startup. Its",
     blurbProduct: "Product Data Platform",
-    blurbAfter: "helps companies collect, clean and put their product data to work.",
+    blurbAfter: "helps companies clean up their product data and put it to use.",
     stats: ["tests", "products", "PRs merged", "tickets covered", "bugs filed"],
     toolsLabel: "Tools I use",
-    timeline: "three years, four dango: the fourth is what's next",
+    timeline: "three years, four dango (the fourth is what's next)",
     next: "next",
     years: [
       {
@@ -239,7 +239,7 @@ const en = {
         text: "A runner saves a report for each product suite, and a second script combines them into one summary ready to post in Slack.",
       },
       helpDocs: {
-        title: "Help docs on autopilot",
+        title: "Help center screenshots and PDFs",
         text: "A Playwright project captures product screenshots for the help center, and a script turns the help sample files into PDFs.",
       },
       testData: {
@@ -262,7 +262,7 @@ const en = {
     aiLead: "and yes, I use AI",
     aiTitle: "with guardrails;",
     aiQuote:
-      "AI speeds me up; the guardrails are mine: lint rules, a ticket for every test, and a findings report I approve before anything changes.",
+      "AI makes me faster, and I set the guardrails. Every test gets a ticket, lint rules check the code, and nothing changes until I've approved the findings report.",
     ai: {
       daily: {
         title: "Claude Code, every day",
@@ -286,12 +286,12 @@ const en = {
       "We ship really quickly at a startup, and the product is still very fluid, with lots of changes and requests. So I'm learning how to make agent-written code trustworthy enough to auto-merge: getting types, tests and automatic checks good enough that AI agents can open pull requests, and eventually merge them on their own.",
     learning: {
       talk: { verb: "Watching", label: "All Code Is Slop (Except Mine)", by: "by Lauren Tan" },
-      pstack: { verb: "Exploring", label: "pstack", by: "— poteto's agent skills" },
-      robot: { verb: "Trying", label: "Robot Framework", by: "— another way to write tests" },
+      pstack: { verb: "Exploring", label: "pstack", by: "(poteto's agent skills)" },
+      robot: { verb: "Trying", label: "Robot Framework", by: "(another way to write tests)" },
       site: {
         verb: "Practising on",
         label: "this website",
-        by: "— tested with Robot Framework on every change",
+        by: "(tested with Robot Framework on every change)",
       },
     },
   },
@@ -309,8 +309,8 @@ const en = {
   theme: { toLight: "Switch to the light theme", toDark: "Switch to the dark theme" },
   contact: {
     title: "contact me",
-    sub: "and let's collaborate ✨",
-    note: "Questions, ideas, or just hello: my mailbox is always open.",
+    sub: "and let's make something together",
+    note: "Write about anything, even if it's just to say hi.",
     email: "email",
     showEmail: "show my email",
     greetingsFrom: "greetings from",
@@ -619,7 +619,7 @@ const ja: Dict = {
     aiLead: "そう、AIも使っています",
     aiTitle: "ガードレールつきで;",
     aiQuote:
-      "AIで速くなっても、ガードレールは自分の手で。Lintルール、テストごとのチケット、そして変更の前に必ず目を通す調査レポート。",
+      "AIで速くなっても、ガードレールは自分で決めます。テストにはひとつずつチケットを切り、コードはLintルールでチェックし、調査レポートを確認するまで何も変えません。",
     ai: {
       daily: {
         title: "Claude Codeと毎日",
@@ -643,16 +643,16 @@ const ja: Dict = {
       "スタートアップは開発のスピードがとても速く、プロダクトもまだ流動的で、変更や要望がたくさんあります。そこで、エージェントが書いたコードを自動マージできるほど信頼できるものにする方法を学んでいます。型・テスト・自動チェックを十分に整えて、AIエージェントがプルリクエストを作成し、いずれは自分でマージまでできるようにするのが目標です。",
     learning: {
       talk: { verb: "見ているもの", label: "All Code Is Slop (Except Mine)", by: "（Lauren Tan）" },
-      pstack: { verb: "さわっているもの", label: "pstack", by: "— potetoのエージェントスキル" },
+      pstack: { verb: "さわっているもの", label: "pstack", by: "（potetoのエージェントスキル）" },
       robot: {
         verb: "ためしているもの",
         label: "Robot Framework",
-        by: "— テストを書くもうひとつの方法",
+        by: "（テストを書くもうひとつの方法）",
       },
       site: {
         verb: "練習台",
         label: "このウェブサイト",
-        by: "— 変更のたびにRobot Frameworkでテスト",
+        by: "（変更のたびにRobot Frameworkでテスト）",
       },
     },
   },
@@ -670,8 +670,8 @@ const ja: Dict = {
   theme: { toLight: "昼のテーマにする", toDark: "夜のテーマにする" },
   contact: {
     title: "おたよりください",
-    sub: "いっしょに何かつくりませんか ✨",
-    note: "質問でも、アイデアでも、ただのあいさつでも。いつでもお待ちしています。",
+    sub: "いっしょに何かつくりませんか",
+    note: "なんでも気軽にどうぞ。あいさつだけでもうれしいです。",
     email: "メール",
     showEmail: "メールアドレスを表示",
     greetingsFrom: "日本から、こんにちは",

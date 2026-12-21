@@ -18,7 +18,7 @@ const BlogIndex: NextPage<Props> = ({ posts }) => (
     </h1>
 
     {posts.length === 0 ? (
-      <p className="mt-16 font-bodyThin text-xl text-creme">First post coming soon ✨</p>
+      <p className="mt-16 font-bodyThin text-xl text-creme">First letter coming soon.</p>
     ) : (
       <ol className="mt-28 grid gap-x-10 gap-y-28 sm:grid-cols-2">
         {posts.map((post) => (
