@@ -56,7 +56,7 @@ const Home: NextPage = () => {
 
       <section
         id="about"
-        className="flex min-h-screen w-screen flex-col items-center bg-gradient-to-b from-plum via-charcoal to-mint pb-40 pt-32"
+        className="flex min-h-screen w-screen flex-col items-center bg-gradient-to-b from-plum via-charcoal to-mint py-28"
       >
         <p className="font-bodyRegularItalic text-white">{t.story.startedWith}</p>
         <h2 className="mb-3 font-heading text-4xl uppercase tracking-widest text-white">
@@ -71,7 +71,7 @@ const Home: NextPage = () => {
         <Link
           href="/mailbox/why-programming"
           locale="en"
-          className="mx-10 mt-36 text-center font-audreyNormal text-xl uppercase tracking-widest text-ink decoration-ink underline-offset-8 transition-[letter-spacing] hover:tracking-wide hover:underline"
+          className="mx-10 mt-20 text-center font-audreyNormal text-xl uppercase tracking-widest text-ink decoration-ink underline-offset-8 transition-[letter-spacing] hover:tracking-wide hover:underline"
         >
           {t.story.readStory}
         </Link>
@@ -82,7 +82,7 @@ const Home: NextPage = () => {
 
       <section
         id="contact"
-        className="flex min-h-screen flex-col items-center justify-center bg-charcoal px-4 py-24 md:pr-28"
+        className="flex flex-col items-center bg-charcoal px-4 pb-28 pt-12 md:pr-28"
       >
         <ContactMe />
       </section>
