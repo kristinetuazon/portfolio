@@ -46,10 +46,10 @@ const en = {
     tagline: "full stack, with a tester's eye",
     blurbBefore: "Lazuli is a Japanese SaaS startup. Its",
     blurbProduct: "Product Data Platform",
-    blurbAfter: "helps companies collect, clean and put their product data to work.",
+    blurbAfter: "helps companies clean up their product data and put it to use.",
     stats: ["tests", "products", "PRs merged", "tickets covered", "bugs filed"],
     toolsLabel: "Tools I use",
-    timeline: "three years, four dango: the fourth is what's next",
+    timeline: "three years, four dango (the fourth is what's next)",
     next: "next",
     years: [
       {
@@ -239,7 +239,7 @@ const en = {
         text: "A runner saves a report for each product suite, and a second script combines them into one summary ready to post in Slack.",
       },
       helpDocs: {
-        title: "Help docs on autopilot",
+        title: "Help center screenshots and PDFs",
         text: "A Playwright project captures product screenshots for the help center, and a script turns the help sample files into PDFs.",
       },
       testData: {
@@ -262,7 +262,7 @@ const en = {
     aiLead: "and yes, I use AI",
     aiTitle: "with guardrails;",
     aiQuote:
-      "AI speeds me up; the guardrails are mine: lint rules, a ticket for every test, and a findings report I approve before anything changes.",
+      "AI makes me faster, and I set the guardrails. Every test gets a ticket, lint rules check the code, and nothing changes until I've approved the findings report.",
     ai: {
       daily: {
         title: "Claude Code, every day",
@@ -286,12 +286,12 @@ const en = {
       "We ship really quickly at a startup, and the product is still very fluid, with lots of changes and requests. So I'm learning how to make agent-written code trustworthy enough to auto-merge: getting types, tests and automatic checks good enough that AI agents can open pull requests, and eventually merge them on their own.",
     learning: {
       talk: { verb: "Watching", label: "All Code Is Slop (Except Mine)", by: "by Lauren Tan" },
-      pstack: { verb: "Exploring", label: "pstack", by: "— poteto's agent skills" },
-      robot: { verb: "Trying", label: "Robot Framework", by: "— another way to write tests" },
+      pstack: { verb: "Exploring", label: "pstack", by: "(poteto's agent skills)" },
+      robot: { verb: "Trying", label: "Robot Framework", by: "(another way to write tests)" },
       site: {
         verb: "Practising on",
         label: "this website",
-        by: "— tested with Robot Framework on every change",
+        by: "(tested with Robot Framework on every change)",
       },
     },
   },
@@ -309,8 +309,8 @@ const en = {
   theme: { toLight: "Switch to the light theme", toDark: "Switch to the dark theme" },
   contact: {
     title: "contact me",
-    sub: "and let's collaborate ✨",
-    note: "Questions, ideas, or just hello: my mailbox is always open.",
+    sub: "and let's make something together",
+    note: "Write about anything, even if it's just to say hi.",
     email: "email",
     showEmail: "show my email",
     greetingsFrom: "greetings from",
@@ -403,7 +403,7 @@ const ja: Dict = {
     tagline: "テスターの目をもつ、フルスタック",
     blurbBefore: "Lazuliは日本のSaaSスタートアップ。",
     blurbProduct: "Product Data Platform",
-    blurbAfter: "で、企業の商品データを集めて、整えて、活かすお手伝いをしています。",
+    blurbAfter: "で、企業の商品データを整えて、使えるようにするお手伝いをしています。",
     stats: ["テスト", "プロダクト", "マージしたPR", "対応チケット", "起票したバグ"],
     toolsLabel: "使っているツール",
     timeline: "3年で、お団子よっつ（4つめは、これから）",
@@ -435,7 +435,7 @@ const ja: Dict = {
       {
         tag: "3年目 · 2025–26",
         title: "QA・E2Eテスト",
-        text: "LazuliのE2Eテストスイートをゼロから構築し、責任者として運用してきました。3つのプロダクトにわたる約390件のPlaywrightテストを、開発・ステージング・本番の各環境で3種類のブラウザに対して実行。壊れたテストがマージされないようCIでチェックし、テストがランダムに失敗する原因だった競合状態も突き止めました。",
+        text: "LazuliのE2Eテストスイートをゼロから構築して、運用してきました。3つのプロダクトにわたる約390件のPlaywrightテストを、開発・ステージング・本番の各環境で3種類のブラウザに対して実行。壊れたテストがマージされないようCIでチェックし、テストがランダムに失敗する原因だった競合状態も突き止めました。",
         highlights: [
           "実際の商品カタログを使って、PDFやExcelからの抽出精度を測るテスト",
           "バグのチケットをもとにした回帰テストを、リリースのたびに実行",
@@ -447,7 +447,7 @@ const ja: Dict = {
       {
         tag: "4年目 · 2026 →",
         title: "フルスタック",
-        text: "QAからフルスタックへ。最初の仕事は商品データのバージョン履歴で、データモデルを設計し、バックエンド（GoとPostgreSQL）も画面もつくりました。もちろん、自分でつくったものは自分でテストしています。",
+        text: "QAからフルスタックへ。最初の仕事は商品データのバージョン履歴で、データモデルを設計し、バックエンド（GoとPostgreSQL）も画面もつくりました。つくったものは、いまも自分でテストしています。",
         highlights: [
           "つくる前に、バージョン管理のデータモデルを設計",
           "商品リストを登録するたびに番号つきのバージョンになり、過去のバージョンを読み取り専用で開ける",
@@ -545,14 +545,14 @@ const ja: Dict = {
           id: "lazuli",
           date: "2023年6月",
           title: "Lazuliへ",
-          text: "商品データを扱うスタートアップに、フロントエンドエンジニアとして入社。最初の仕事は、商品カタログを作り直して本番リリースすること、商品説明文の生成などAI機能のUI、そしてフロントエンドのテスト基盤づくりでした。",
+          text: "商品データを扱うスタートアップに、フロントエンドエンジニアとして入社。最初の仕事は、商品カタログを作り直して本番リリースすること。商品説明文の生成などAI機能のUIや、フロントエンドのテスト基盤づくりも担当しました。",
           tags: ["Next.js", "TypeScript"],
         },
         {
           id: "platform",
           date: "2023〜25年",
           title: "プラットフォームを育てる",
-          text: "Product Data Platformのフロントエンドを2年間担当。データ連携と同期スケジュール、社内向けの管理ツール、デジタルアセット管理、そしてアプリ全体の英語・日本語対応を作りました。",
+          text: "Product Data Platformのフロントエンドを2年間担当。データ連携と同期スケジュール、社内向けの管理ツール、デジタルアセット管理、アプリ全体の英語・日本語対応をつくりました。",
           tags: ["React", "Auth0", "i18n"],
         },
         {
@@ -566,7 +566,7 @@ const ja: Dict = {
           id: "fullstack",
           date: "2026年12月〜",
           title: "フルスタックへ",
-          text: "次はフルスタック。最初は商品データのバージョン履歴で、データモデルを設計し、バックエンドと画面をつくり、出荷するもののE2Eテストもいまも自分で書いています。",
+          text: "次はフルスタック。最初は商品データのバージョン履歴で、データモデルを設計し、バックエンドと画面をつくりました。リリースするもののE2Eテストも、自分で書いています。",
           tags: ["Go", "PostgreSQL", "データモデリング"],
         },
         {
@@ -600,12 +600,12 @@ const ja: Dict = {
         text: "Playwrightのプロジェクトでヘルプセンター用のスクリーンショットを撮影し、スクリプトでヘルプのサンプルファイルをPDFに変換します。",
       },
       testData: {
-        title: "テストデータはいつもきれいに",
+        title: "テストデータの準備と片づけ",
         text: "テストデータを準備するスクリプトと、テスト用組織のクリーンアップ。ドライランモードつきなので、私がOKするまで何も消えません。",
       },
       guardrails: {
         title: "すべてのPRにガードレール",
-        text: "型チェックとLint、新しいテストごとのJiraチケット、全テストを実行せずに読み込めるかの確認、そして古いブランチへのマージを防ぐガード。",
+        text: "型チェックとLint、新しいテストごとのJiraチケット、全テストを実行せずに読み込めるかの確認、古いブランチへのマージを防ぐガード。",
       },
       lint: {
         title: "不安定なテストを防ぐLintルール",
@@ -619,7 +619,7 @@ const ja: Dict = {
     aiLead: "そう、AIも使っています",
     aiTitle: "ガードレールつきで;",
     aiQuote:
-      "AIで速くなっても、ガードレールは自分の手で。Lintルール、テストごとのチケット、そして変更の前に必ず目を通す調査レポート。",
+      "AIで速くなっても、ガードレールは自分で決めます。テストにはひとつずつチケットを切り、コードはLintルールでチェックし、調査レポートを確認するまで何も変えません。",
     ai: {
       daily: {
         title: "Claude Codeと毎日",
@@ -627,7 +627,7 @@ const ja: Dict = {
       },
       skills: {
         title: "チームで使える2つのスキル",
-        text: "不安定な待機処理・環境設定・CIへの対応状況を洗い出して優先順位をつけ、変更前に私が承認するスイート監査。そして環境が変わったあとに、開発・ステージング・本番の順でスイートを実行するチェック。",
+        text: "不安定な待機処理・環境設定・CIへの対応状況を洗い出して優先順位をつけ、変更前に私が承認するスイート監査と、環境が変わったあとに、開発・ステージング・本番の順でスイートを実行するチェック。",
       },
       jira: {
         title: "エージェントからJiraへ",
@@ -640,19 +640,19 @@ const ja: Dict = {
     },
     learningTitle: "いま勉強中;",
     learningText:
-      "スタートアップは開発のスピードがとても速く、プロダクトもまだ流動的で、変更や要望がたくさんあります。そこで、エージェントが書いたコードを自動マージできるほど信頼できるものにする方法を学んでいます。型・テスト・自動チェックを十分に整えて、AIエージェントがプルリクエストを作成し、いずれは自分でマージまでできるようにするのが目標です。",
+      "スタートアップは開発がとても速くて、プロダクトもまだよく変わります。変更や要望もたくさん。だから、エージェントが書いたコードを自動でマージしても大丈夫なくらい、信頼できるものにする方法を勉強しています。型やテスト、自動チェックを整えて、AIエージェントがプルリクエストを出し、いずれは自分でマージまでできるように。",
     learning: {
       talk: { verb: "見ているもの", label: "All Code Is Slop (Except Mine)", by: "（Lauren Tan）" },
-      pstack: { verb: "さわっているもの", label: "pstack", by: "— potetoのエージェントスキル" },
+      pstack: { verb: "さわっているもの", label: "pstack", by: "（potetoのエージェントスキル）" },
       robot: {
         verb: "ためしているもの",
         label: "Robot Framework",
-        by: "— テストを書くもうひとつの方法",
+        by: "（テストを書くもうひとつの方法）",
       },
       site: {
         verb: "練習台",
         label: "このウェブサイト",
-        by: "— 変更のたびにRobot Frameworkでテスト",
+        by: "（変更のたびにRobot Frameworkでテスト）",
       },
     },
   },
@@ -670,8 +670,8 @@ const ja: Dict = {
   theme: { toLight: "昼のテーマにする", toDark: "夜のテーマにする" },
   contact: {
     title: "おたよりください",
-    sub: "いっしょに何かつくりませんか ✨",
-    note: "質問でも、アイデアでも、ただのあいさつでも。いつでもお待ちしています。",
+    sub: "いっしょに何かつくりませんか",
+    note: "なんでも気軽にどうぞ。あいさつだけでもうれしいです。",
     email: "メール",
     showEmail: "メールアドレスを表示",
     greetingsFrom: "日本から、こんにちは",
