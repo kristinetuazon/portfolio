@@ -24,8 +24,6 @@ Kakizome, Verses And Every Section Are There
     Text Should Contain    .verses    Psalm 16:11
     Get Element Count    .plant    ==    4
     Get Element Count    .sampler-row    ==    7
-    Get Element Count    .wish-skewer    ==    9
-    Get Element Count    .stamp-slot    ==    27
     Get Element Count    .noren-panel    ==    3
     # Bible study is one book a quarter
     Get Element Count    .sampler-row >> nth=6 >> .stitch    ==    4
@@ -37,12 +35,25 @@ Watering A Pot Rains On It
     Click    .plant-btn >> nth=0
     Get Element Count    .plant-drop    >    0
 
-The Stamp Count Matches The Hanko On The Card
+The Stamp Book Opens On The Cover And Turns To The Contents
     [Tags]    year
     Open Site    /2027
-    ${stamped}=    Get Element Count    .stamp-hanko
-    ${count}=    Get Text    .stamp-card-count
-    Should Start With    ${count}    ${stamped} /
+    Hide Bubbles
+    Scroll To    .stamp-book
+    Get Text    .book-page-no    ==    cover
+    Click    .book-nav button >> nth=1
+    Get Text    .book-page-no    ==    contents
+    Get Element Count    .book-toc-line    ==    27
+
+A Contents Line Jumps To Its Page
+    [Tags]    year
+    Open Site    /2027
+    Hide Bubbles
+    Scroll To    .stamp-book
+    Click    .book-nav button >> nth=1
+    Click    .book-toc-line >> nth=6
+    Get Text    .book-page-no    ==    page 7 of 27
+    Get Text    .book-page-title    ==    Walk a new train line with friends
 
 The 2027 Page In Japanese
     [Tags]    year    i18n

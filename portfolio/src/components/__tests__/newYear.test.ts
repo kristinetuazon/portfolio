@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { placeStitches, shortDate, tally } from "../NewYear";
-import { BIG_GOALS, HABITS, SKEWERS, WISHES } from "../../data/year2027";
+import { placeStitches, shortDate, stampDate, tally } from "../NewYear";
+import { BIG_GOALS, HABITS, WISHES } from "../../data/year2027";
 
 describe("placeStitches", () => {
   it("puts each date in its own month", () => {
@@ -27,12 +27,15 @@ describe("shortDate", () => {
     expect(shortDate("2027-03-21", "en")).toBe("Mar 21");
     expect(shortDate("2027-03-21", "ja")).toBe("3月21日");
   });
+
+  it("writes the retro date stamp", () => {
+    expect(stampDate("2027-03-04", "en")).toBe("MAR 4 2027");
+    expect(stampDate("2027-03-04", "ja")).toBe("2027. 3. 4");
+  });
 });
 
 describe("the 2027 list", () => {
-  it("has 27 things to do on nine skewers of three, each with its own id", () => {
-    expect(SKEWERS).toHaveLength(9);
-    expect(SKEWERS.every((s) => s.wishes.length === 3)).toBe(true);
+  it("has 27 things to do, each with its own id", () => {
     expect(WISHES).toHaveLength(27);
     expect(new Set(WISHES.map((w) => w.id)).size).toBe(27);
   });

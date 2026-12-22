@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useLocale, useT, type Locale } from "../i18n";
 import { gsap, reducedMotion, useGSAP } from "../lib/gsap";
@@ -6,7 +7,6 @@ import {
   HABITS,
   KAKIZOME,
   VERSES,
-  SKEWERS,
   WISHES,
   YEAR,
   type BigGoal,
@@ -429,59 +429,161 @@ export const Sampler = () => {
   );
 };
 
-// --- Stamp card ---------------------------------------------------------------
+// --- Stamp book ---------------------------------------------------------------
 
-const StampSlot = ({ wish, index, seen }: { wish: Wish; index: number; seen: boolean }) => {
+/** One page for each thing, in list order. */
+const BOOK = WISHES;
+const DONE = BOOK.filter((w) => w.done).length;
+/** The cover is page 0 and the contents page 1, so thing n is on page n + 1. */
+const FIRST = 2;
+
+/** "2027-03-04" → "MAR 4 2027" / "2027. 3. 4", like an old rubber date stamp. */
+export function stampDate(iso: string, locale: Locale) {
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!y || !m || !d) return iso;
+  if (locale === "ja") return `${y}. ${m}. ${d}`;
+  const mon = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+  return `${mon[m - 1]} ${d} ${y}`;
+}
+
+const BookCover = () => {
   const t = useT();
-  const locale = useLocale();
-  // Tapping a stamp presses it again.
-  const [presses, setPresses] = useState(0);
-  const date = wish.done ? shortDate(wish.done, locale) : null;
-  const dot = wish.done
-    ? wish.done.slice(5).replace("-", ".").replace(/^0/, "").replace(".0", ".")
-    : "";
   return (
-    <li className={wish.done ? "stamp-slot is-done" : "stamp-slot"}>
-      <button
-        type="button"
-        className={`stamp-circle dango-${index % 3}`}
-        aria-label={`${wish.title[locale]}: ${date ? t.year.stampDone(date) : t.year.stampOpen}`}
-        onClick={() => setPresses((n) => n + 1)}
-      >
-        <span className="stamp-number" aria-hidden="true">
-          {index + 1}
+    <>
+      <div className="book-page book-cover">
+        <span className="book-cover-dango" aria-hidden="true">
+          <i />
+          <i />
+          <i />
         </span>
-        {wish.done ? (
-          <span
-            key={presses}
-            className={seen ? "stamp-hanko is-pressed" : "stamp-hanko"}
-            style={{ animationDelay: presses ? "0s" : `${0.3 + index * 0.08}s` }}
-            aria-hidden="true"
-          >
-            <span className="stamp-hanko-kanji">済</span>
-            <span className="stamp-hanko-date">{dot}</span>
-          </span>
-        ) : (
-          <span className="stamp-ghost" aria-hidden="true">
-            済
-          </span>
-        )}
-      </button>
-      <div>
-        <p className="stamp-label">{wish.title[locale]}</p>
-        {wish.note && <p className="stamp-note">{wish.note[locale]}</p>}
+        <p className="book-cover-year">{YEAR}</p>
+        <h3 className="book-cover-title">{t.year.coverTitle}</h3>
       </div>
-    </li>
+      <div className="book-page book-right">
+        <p className="book-intro">{t.year.bookIntro}</p>
+        <p className="book-tag">{t.year.cardCount(DONE, BOOK.length)}</p>
+      </div>
+    </>
   );
 };
 
-export const StampCard = () => {
+const BookSpread = ({ wish, n }: { wish: Wish; n: number }) => {
   const t = useT();
   const locale = useLocale();
-  const [ref, seen] = useSeen<HTMLDivElement>();
-  const done = WISHES.filter((w) => w.done).length;
+  const date = wish.done ? shortDate(wish.done, locale) : null;
   return (
-    <div ref={ref} className="stamp-card">
+    <>
+      <div className={wish.done ? "book-page is-done" : "book-page"}>
+        <p className="book-tag">{t.year.pageNo(n)}</p>
+        <h3 className="book-page-title">{wish.title[locale]}</h3>
+        <span className={`stamp-circle book-stamp dango-${(n - 1) % 3}`} aria-hidden="true">
+          {wish.done ? (
+            <span className="stamp-hanko is-pressed">
+              <span className="stamp-hanko-kanji">済</span>
+            </span>
+          ) : (
+            <span className="stamp-ghost">済</span>
+          )}
+        </span>
+        {wish.done ? (
+          <p className="date-stamp">
+            <span className="sr-only">{t.year.stampDone(date ?? "")}</span>
+            <span aria-hidden="true">{stampDate(wish.done, locale)}</span>
+          </p>
+        ) : (
+          <p className="book-date">{t.year.stampOpen}</p>
+        )}
+      </div>
+      <div className="book-page book-right">
+        {wish.photo ? (
+          <figure className="book-photo">
+            <span className="book-photo-img">
+              <Image
+                src={wish.photo.src}
+                alt={wish.photo.alt[locale]}
+                fill
+                sizes="(min-width: 768px) 16rem, 80vw"
+                className="object-cover"
+              />
+            </span>
+          </figure>
+        ) : (
+          <div className="book-photo is-empty" aria-hidden="true">
+            {t.year.photoEmpty}
+          </div>
+        )}
+        <p className={wish.entry ? "book-entry" : "book-entry is-empty"}>
+          {wish.entry ? wish.entry[locale] : t.year.entryEmpty}
+        </p>
+      </div>
+    </>
+  );
+};
+
+/** A bird's-eye view of all 27, split across the two pages. Each line jumps to its page. */
+const BookContents = ({ onOpen }: { onOpen: (n: number) => void }) => {
+  const t = useT();
+  const locale = useLocale();
+  const half = Math.ceil(BOOK.length / 2);
+  const column = (from: number, to: number) => (
+    <ol className="book-toc" start={from + 1}>
+      {BOOK.slice(from, to).map((w, i) => {
+        const n = from + i + 1;
+        return (
+          <li key={w.id}>
+            <button
+              type="button"
+              className={w.done ? "book-toc-line is-done" : "book-toc-line"}
+              onClick={() => onOpen(n)}
+            >
+              <span className={`book-toc-dango dango-${(n - 1) % 3}`} aria-hidden="true" />
+              <span className="book-toc-n">{n}</span>
+              <span className="book-toc-title">{w.title[locale]}</span>
+              <span className="sr-only">
+                {w.done ? t.year.stampDone(shortDate(w.done, locale)) : t.year.stampOpen}
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ol>
+  );
+  return (
+    <>
+      <div className="book-page book-page-toc">
+        <p className="book-tag">{t.year.contents}</p>
+        {column(0, half)}
+      </div>
+      <div className="book-page book-page-toc">
+        <p className="book-tag" aria-hidden="true">
+          &nbsp;
+        </p>
+        {column(half, BOOK.length)}
+      </div>
+    </>
+  );
+};
+
+export const StampBook = () => {
+  const t = useT();
+  // Page 0 is the cover, page 1 the contents, then one page per thing.
+  const [page, setPage] = useState(0);
+  const [turn, setTurn] = useState<"next" | "prev" | null>(null);
+  const swipeFrom = useRef<number | null>(null);
+  const last = BOOK.length + FIRST - 1;
+
+  const go = (to: number) => {
+    const next = Math.max(0, Math.min(last, to));
+    if (next === page) return;
+    setTurn(next > page ? "next" : "prev");
+    setPage(next);
+  };
+
+  const n = page - FIRST + 1;
+  const wish = page >= FIRST ? BOOK[n - 1] : undefined;
+
+  return (
+    <div className="stamp-card stamp-book">
       {/* the shop's noren curtain: だ・ん・ご */}
       <div className="noren" aria-hidden="true">
         {["だ", "ん", "ご"].map((k) => (
@@ -491,22 +593,64 @@ export const StampCard = () => {
         ))}
       </div>
       <div className="stamp-card-head">
-        <span className="stamp-card-title">{t.year.cardTitle}</span>
-        <span className="stamp-card-count">{t.year.cardCount(done, WISHES.length)}</span>
+        <span className="stamp-card-title">{t.year.bookTitle}</span>
+        <span className="stamp-card-count">{t.year.cardCount(DONE, BOOK.length)}</span>
       </div>
-      {/* nine skewers, three dango each */}
-      <ol className="wish-skewers">
-        {SKEWERS.map((sk, n) => (
-          <li key={sk.id} className="wish-skewer">
-            <h3 className="wish-skewer-title">{sk.title[locale]}</h3>
-            <ol className="wish-skewer-dango">
-              {sk.wishes.map((w, i) => (
-                <StampSlot key={w.id} wish={w} index={n * 3 + i} seen={seen} />
-              ))}
-            </ol>
-          </li>
-        ))}
-      </ol>
+      <div
+        className="book"
+        role="group"
+        aria-label={t.year.bookTitle}
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") go(page + 1);
+          if (e.key === "ArrowLeft") go(page - 1);
+        }}
+        onPointerDown={(e) => {
+          swipeFrom.current = e.clientX;
+        }}
+        onPointerUp={(e) => {
+          const from = swipeFrom.current;
+          swipeFrom.current = null;
+          if (from === null) return;
+          const dx = e.clientX - from;
+          if (Math.abs(dx) > 50) go(dx < 0 ? page + 1 : page - 1);
+        }}
+      >
+        <div
+          key={page}
+          className={turn ? `book-spread turn-${turn}` : "book-spread"}
+          aria-live="polite"
+        >
+          {wish ? (
+            <BookSpread wish={wish} n={n} />
+          ) : page === 1 ? (
+            <BookContents onOpen={(to) => go(to + FIRST - 1)} />
+          ) : (
+            <BookCover />
+          )}
+        </div>
+      </div>
+      <div className="book-nav">
+        <button
+          type="button"
+          onClick={() => go(page - 1)}
+          disabled={page === 0}
+          aria-label={t.year.prevPage}
+        >
+          ‹
+        </button>
+        <span className="book-page-no">
+          {page === 0 ? t.year.cover : page === 1 ? t.year.contents : t.year.pageOf(n, BOOK.length)}
+        </span>
+        <button
+          type="button"
+          onClick={() => go(page + 1)}
+          disabled={page === last}
+          aria-label={t.year.nextPage}
+        >
+          ›
+        </button>
+      </div>
     </div>
   );
 };
