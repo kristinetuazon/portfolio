@@ -168,34 +168,158 @@ export const HABITS: Habit[] = [
 export type Wish = {
   id: string;
   title: Text;
+  /** The day it got its hanko, as YYYY-MM-DD. */
   done?: string;
-  /** Written on the back of the ema once it's done. */
+  /** A short line under the stamp once it's done. */
   note?: Text;
 };
 
-export const WISHES: Wish[] = [
+export type Skewer = { id: string; title: Text; wishes: [Wish, Wish, Wish] };
+
+/** 27 things to do in 2027: nine skewers, three dango each. */
+export const SKEWERS: Skewer[] = [
   {
-    id: "condor",
-    title: { en: "Finish reading the Condor Chronicles", ja: "『射鵰英雄伝』を読み終える" },
-  },
-  { id: "ikebana", title: { en: "Try an ikebana class", ja: "生け花の教室に行ってみる" } },
-  { id: "bread", title: { en: "Bake other types of bread", ja: "いろんなパンを焼いてみる" } },
-  {
-    id: "cross-stitch",
-    title: {
-      en: "Do a cross-stitch embroidery project",
-      ja: "クロスステッチの刺しゅう作品をつくる",
-    },
-  },
-  {
-    id: "travel",
-    title: {
-      en: "Travel somewhere international, a new place",
-      ja: "海外の、まだ行ったことのない場所へ旅する",
-    },
+    id: "hands",
+    title: { en: "make with my hands", ja: "手でつくる" },
+    wishes: [
+      {
+        id: "cross-stitch",
+        title: {
+          en: "Do a cross-stitch embroidery project",
+          ja: "クロスステッチの刺しゅう作品をつくる",
+        },
+      },
+      { id: "ikebana", title: { en: "Take an ikebana class", ja: "生け花の教室に行く" } },
+      { id: "scrapbook", title: { en: "Make a scrapbook", ja: "スクラップブックをつくる" } },
+    ],
   },
   {
-    id: "train-walk",
-    title: { en: "Walk a new train line with friends", ja: "友だちと、新しい路線を歩いてたどる" },
+    id: "kitchen",
+    title: { en: "kitchen", ja: "台所" },
+    wishes: [
+      { id: "bread", title: { en: "Bake a new kind of bread", ja: "新しいパンを焼く" } },
+      { id: "dish", title: { en: "Cook a new dish", ja: "新しい料理をつくる" } },
+      {
+        id: "flavor",
+        title: { en: "Try a flavor I've never had", ja: "食べたことのない味をためす" },
+      },
+    ],
+  },
+  {
+    id: "walk",
+    title: { en: "walk", ja: "歩く" },
+    wishes: [
+      {
+        id: "train-walk",
+        title: {
+          en: "Walk a new train line with friends",
+          ja: "友だちと、新しい路線を歩いてたどる",
+        },
+      },
+      { id: "hour-walk", title: { en: "Go for an hour-long walk", ja: "1時間、歩く" } },
+      {
+        id: "photo-walk",
+        title: { en: "Go on a photo walk with my camera", ja: "カメラを持って、写真さんぽ" },
+      },
+    ],
+  },
+  {
+    id: "go",
+    title: { en: "go somewhere", ja: "でかける" },
+    wishes: [
+      {
+        id: "ryokan",
+        title: { en: "Stay a night in a ryokan or onsen town", ja: "旅館か温泉街に一泊する" },
+      },
+      { id: "day-trip", title: { en: "Take a day trip", ja: "日帰り旅行に行く" } },
+      {
+        id: "station",
+        title: { en: "Get off at a station I've never been to", ja: "降りたことのない駅で降りる" },
+      },
+    ],
+  },
+  {
+    id: "read",
+    title: { en: "read", ja: "読む" },
+    wishes: [
+      {
+        id: "kids-book",
+        title: { en: "Read a new children's book", ja: "はじめての児童書を読む" },
+      },
+      { id: "reread", title: { en: "Re-read a book I love", ja: "大好きな本を読みかえす" } },
+      {
+        id: "condor",
+        title: { en: "Finish reading the Condor Chronicles", ja: "『射鵰英雄伝』を読み終える" },
+      },
+    ],
+  },
+  {
+    id: "eat",
+    title: { en: "new places to eat", ja: "食べに行く" },
+    wishes: [
+      { id: "restaurant", title: { en: "Try a new restaurant", ja: "新しいお店でごはん" } },
+      { id: "coffee", title: { en: "Find a new coffee shop", ja: "新しい喫茶店を見つける" } },
+      {
+        id: "dessert",
+        title: { en: "Find a new cute dessert", ja: "かわいいスイーツを新しく見つける" },
+      },
+    ],
+  },
+  {
+    id: "seasons",
+    title: { en: "seasons and culture", ja: "季節と文化" },
+    wishes: [
+      { id: "museum", title: { en: "Go to a museum", ja: "美術館か博物館に行く" } },
+      {
+        id: "festival",
+        title: { en: "Go to a summer festival or fireworks", ja: "夏祭りか花火大会に行く" },
+      },
+      {
+        id: "garden",
+        title: {
+          en: "See a garden in its season (sakura, hydrangeas, autumn leaves)",
+          ja: "季節の庭を見に行く（桜、あじさい、紅葉）",
+        },
+      },
+    ],
+  },
+  {
+    id: "share",
+    title: { en: "make and share", ja: "つくって、届ける" },
+    wishes: [
+      {
+        id: "side-project",
+        title: { en: "Start another side project", ja: "新しい個人開発をはじめる" },
+      },
+      {
+        id: "first-letter",
+        title: { en: "Write the first letter in my mailbox", ja: "ポストに、最初のお手紙を書く" },
+      },
+      {
+        id: "vlog",
+        title: { en: "Post my first quiet vlog", ja: "はじめての、静かなVlogを公開する" },
+      },
+    ],
+  },
+  {
+    id: "friends",
+    title: { en: "out with friends", ja: "友だちと" },
+    wishes: [
+      { id: "movie", title: { en: "Watch a movie in the theater", ja: "映画館で映画を見る" } },
+      {
+        id: "favorite-place",
+        title: {
+          en: "Take a friend to my favorite place",
+          ja: "友だちを、お気に入りの場所に連れていく",
+        },
+      },
+      {
+        id: "for-a-friend",
+        title: { en: "Make something for a friend", ja: "友だちに、何かつくる" },
+      },
+    ],
   },
 ];
+
+/** All 27, in order. */
+export const WISHES: Wish[] = SKEWERS.flatMap((s) => s.wishes);

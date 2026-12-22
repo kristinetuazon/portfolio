@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { placeStitches, shortDate, tally } from "../NewYear";
-import { BIG_GOALS, HABITS, WISHES } from "../../data/year2027";
+import { BIG_GOALS, HABITS, SKEWERS, WISHES } from "../../data/year2027";
 
 describe("placeStitches", () => {
   it("puts each date in its own month", () => {
@@ -30,6 +30,13 @@ describe("shortDate", () => {
 });
 
 describe("the 2027 list", () => {
+  it("has 27 things to do on nine skewers of three, each with its own id", () => {
+    expect(SKEWERS).toHaveLength(9);
+    expect(SKEWERS.every((s) => s.wishes.length === 3)).toBe(true);
+    expect(WISHES).toHaveLength(27);
+    expect(new Set(WISHES.map((w) => w.id)).size).toBe(27);
+  });
+
   it("counts goals, things to do and habits", () => {
     expect(tally().total).toBe(BIG_GOALS.length + WISHES.length + HABITS.length);
   });

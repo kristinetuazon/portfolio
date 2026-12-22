@@ -24,7 +24,8 @@ Kakizome, Verses And Every Section Are There
     Text Should Contain    .verses    Psalm 16:11
     Get Element Count    .plant    ==    4
     Get Element Count    .sampler-row    ==    7
-    Get Element Count    .stamp-slot    ==    6
+    Get Element Count    .wish-skewer    ==    9
+    Get Element Count    .stamp-slot    ==    27
     Get Element Count    .noren-panel    ==    3
     # Bible study is one book a quarter
     Get Element Count    .sampler-row >> nth=6 >> .stitch    ==    4

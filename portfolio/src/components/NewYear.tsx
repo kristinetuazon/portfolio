@@ -6,6 +6,7 @@ import {
   HABITS,
   KAKIZOME,
   VERSES,
+  SKEWERS,
   WISHES,
   YEAR,
   type BigGoal,
@@ -454,7 +455,7 @@ const StampSlot = ({ wish, index, seen }: { wish: Wish; index: number; seen: boo
           <span
             key={presses}
             className={seen ? "stamp-hanko is-pressed" : "stamp-hanko"}
-            style={{ animationDelay: presses ? "0s" : `${0.3 + index * 0.18}s` }}
+            style={{ animationDelay: presses ? "0s" : `${0.3 + index * 0.08}s` }}
             aria-hidden="true"
           >
             <span className="stamp-hanko-kanji">済</span>
@@ -466,14 +467,17 @@ const StampSlot = ({ wish, index, seen }: { wish: Wish; index: number; seen: boo
           </span>
         )}
       </button>
-      <p className="stamp-label">{wish.title[locale]}</p>
-      {wish.note && <p className="stamp-note">{wish.note[locale]}</p>}
+      <div>
+        <p className="stamp-label">{wish.title[locale]}</p>
+        {wish.note && <p className="stamp-note">{wish.note[locale]}</p>}
+      </div>
     </li>
   );
 };
 
 export const StampCard = () => {
   const t = useT();
+  const locale = useLocale();
   const [ref, seen] = useSeen<HTMLDivElement>();
   const done = WISHES.filter((w) => w.done).length;
   return (
@@ -490,9 +494,17 @@ export const StampCard = () => {
         <span className="stamp-card-title">{t.year.cardTitle}</span>
         <span className="stamp-card-count">{t.year.cardCount(done, WISHES.length)}</span>
       </div>
-      <ol className="stamp-grid">
-        {WISHES.map((w, i) => (
-          <StampSlot key={w.id} wish={w} index={i} seen={seen} />
+      {/* nine skewers, three dango each */}
+      <ol className="wish-skewers">
+        {SKEWERS.map((sk, n) => (
+          <li key={sk.id} className="wish-skewer">
+            <h3 className="wish-skewer-title">{sk.title[locale]}</h3>
+            <ol className="wish-skewer-dango">
+              {sk.wishes.map((w, i) => (
+                <StampSlot key={w.id} wish={w} index={n * 3 + i} seen={seen} />
+              ))}
+            </ol>
+          </li>
         ))}
       </ol>
     </div>
