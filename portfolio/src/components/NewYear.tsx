@@ -315,15 +315,6 @@ const Plant = ({ goal }: { goal: BigGoal }) => {
         <PlantSvg goal={goal} />
       </button>
       <h3 className="plant-title">{goal.title[locale]}</h3>
-      {goal.parts && (
-        <ul className="plant-parts">
-          {goal.parts.map((p) => (
-            <li key={p.id} className={p.done ? "is-done" : undefined}>
-              <span aria-hidden="true">{p.done ? "✿" : "·"}</span> {p.title[locale]}
-            </li>
-          ))}
-        </ul>
-      )}
       <p className="plant-state">
         {goal.done
           ? t.year.goalDone(shortDate(goal.done, locale))

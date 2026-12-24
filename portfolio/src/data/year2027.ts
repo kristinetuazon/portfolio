@@ -48,7 +48,7 @@ export type BigGoal = {
   id: string;
   title: Text;
   stage?: Stage;
-  parts?: { id: string; title: Text; stage?: Stage; done?: string }[];
+  parts?: { id: string; stage?: Stage; done?: string }[];
   done?: string;
 };
 
@@ -63,17 +63,8 @@ export const BIG_GOALS: BigGoal[] = [
       en: "Intensive research on three topics in the Bible",
       ja: "聖書の3つのテーマを、じっくり調べる",
     },
-    parts: [
-      { id: "bride", title: { en: "the church as a bride", ja: "花嫁としての教会" } },
-      {
-        id: "fear",
-        title: {
-          en: "the fear of God as the beginning of wisdom",
-          ja: "主を恐れることは知恵のはじめ",
-        },
-      },
-      { id: "spirit", title: { en: "the Holy Spirit", ja: "聖霊" } },
-    ],
+    // Three topics, kept private: one stem each.
+    parts: [{ id: "topic-1" }, { id: "topic-2" }, { id: "topic-3" }],
   },
   {
     id: "listen",

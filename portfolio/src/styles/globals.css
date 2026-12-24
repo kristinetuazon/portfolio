@@ -2147,14 +2147,6 @@ a.lang-option:focus-visible {
     font-size: 0.95rem;
   }
 }
-.plant-parts {
-  margin-top: 0.5rem;
-  font-size: 0.85rem;
-  color: rgb(var(--c-creme));
-}
-.plant-parts .is-done {
-  color: rgb(var(--c-white));
-}
 .plant-state {
   margin-top: 0.5rem;
   font-size: 0.7rem;
