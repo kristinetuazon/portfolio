@@ -55,7 +55,7 @@ describe("the 2027 list", () => {
 
   it("big goals have their targets, with at most 12 months of numbers", () => {
     const targets = Object.fromEntries(BIG_GOALS.map((g) => [g.id, g.target]));
-    expect(targets).toEqual({ prayer: 200, research: 36, listen: 24, write: 200 });
+    expect(targets).toEqual({ prayer: 300, research: 36, listen: 24, write: 200 });
     for (const g of BIG_GOALS) {
       expect((g.monthly ?? []).length).toBeLessThanOrEqual(12);
       for (const p of g.parts ?? []) expect(p.monthly.length).toBeLessThanOrEqual(12);

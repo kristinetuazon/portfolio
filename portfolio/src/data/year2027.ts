@@ -63,7 +63,7 @@ export const BIG_GOALS: BigGoal[] = [
     id: "prayer",
     title: { en: "Thank God more this year in prayer", ja: "祈りのなかで、神さまにもっと感謝する" },
     unit: { en: "days with a written thank-you", ja: "感謝を書きとめた日" },
-    target: 200,
+    target: 300,
     monthly: [],
   },
   {
