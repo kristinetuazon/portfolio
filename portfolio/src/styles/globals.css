@@ -2157,6 +2157,90 @@ a.lang-option:focus-visible {
 .plant.is-bloom .plant-state {
   color: #6f9a62;
 }
+/* the count under each pot, then a bar for each month */
+.plant-count {
+  margin-top: 0.6rem;
+  font-family: Audrey_Medium, "Zen Maru Gothic", serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: rgb(var(--c-creme));
+}
+.plant-count strong {
+  font-family: Audrey_Bold, "Zen Maru Gothic", serif;
+  font-size: 1.5rem;
+  font-weight: normal;
+  color: rgb(var(--c-white));
+}
+.plant-unit {
+  display: block;
+  margin-top: 0.1rem;
+  font-family: Petrona_Italic, "Zen Maru Gothic", serif;
+  font-size: 0.85rem;
+  letter-spacing: 0;
+}
+.plant-writeups {
+  margin-top: 0.25rem;
+  font-family: Petrona_Regular, "Zen Maru Gothic", serif;
+  font-size: 0.82rem;
+  color: rgb(var(--c-creme));
+}
+.plant-bars {
+  --bar: #fbf6ea;
+  width: min(100%, 11rem);
+  /* pushed to the bottom, so the bars line up across a row of pots */
+  margin-top: auto;
+  padding-top: 0.7rem;
+}
+.plant-bars svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.bars-research {
+  --bar: #7aa2d6;
+}
+.bars-listen {
+  --bar: #f2a7b8;
+}
+.bars-write {
+  --bar: #f2c14e;
+}
+:root[data-theme="light"] .plant-bars {
+  --bar: #b5832f;
+}
+:root[data-theme="light"] .bars-research {
+  --bar: #3f6ea8;
+}
+:root[data-theme="light"] .bars-listen {
+  --bar: #c25b7a;
+}
+:root[data-theme="light"] .bars-write {
+  --bar: #a8740c;
+}
+.plant-bars-bar {
+  fill: var(--bar);
+}
+.plant-bars-base {
+  stroke: rgb(var(--c-white) / 0.3);
+  stroke-width: 1;
+}
+.plant-bars-pace {
+  stroke: rgb(var(--c-white) / 0.6);
+  stroke-width: 1;
+  stroke-dasharray: 3 2.5;
+}
+.plant-bars-hit {
+  fill: transparent;
+}
+.plant-bars g:hover .plant-bars-hit {
+  fill: rgb(var(--c-white) / 0.06);
+}
+.plant-bars-month {
+  fill: rgb(var(--c-coffee));
+  font-family: Audrey_Medium, "Zen Maru Gothic", serif;
+  font-size: 6.5px;
+  text-anchor: middle;
+}
 
 /* Sampler: aida cloth, one row per habit, columns are months */
 .sampler {

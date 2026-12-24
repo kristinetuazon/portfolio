@@ -140,8 +140,100 @@ const FLOWERS: Record<string, Flower[]> = {
 };
 const DEFAULT_FLOWER: Flower[] = [{ petals: "#dd8e58", middle: "#fbf6ea", count: 6 }];
 
-/** 0 seed, 1 sprout, 2 bud, 3 bloom. */
-const stageOf = (x: { stage?: number; done?: string }) => (x.done ? 3 : (x.stage ?? 0));
+const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+
+/** A goal's monthly totals; for research, the topics added together. */
+export function monthlyOf(goal: BigGoal): number[] {
+  if (!goal.parts) return goal.monthly ?? [];
+  return Array.from({ length: 12 }, (_, m) => sum(goal.parts!.map((p) => p.monthly[m] ?? 0)));
+}
+
+/** 0 seed (under 25%), 1 sprout, 2 bud (50% and up), 3 bloom. */
+const stageFor = (count: number, target: number, bloomed: boolean) => {
+  if (bloomed) return 3;
+  const pct = target ? count / target : 0;
+  return pct >= 0.5 ? 2 : pct >= 0.25 ? 1 : 0;
+};
+
+/**
+ * How far along a goal is. A plain goal blooms when it reaches its target; the
+ * research pot blooms once every topic has its write-up.
+ */
+export function progressOf(goal: BigGoal) {
+  const count = sum(monthlyOf(goal));
+  const parts = (goal.parts ?? []).map((p) => {
+    const n = sum(p.monthly);
+    return { count: n, stage: stageFor(n, p.target, Boolean(p.done)) };
+  });
+  const bloomed = goal.parts
+    ? goal.parts.every((p) => p.done)
+    : count >= goal.target && goal.target > 0;
+  const writeUps = (goal.parts ?? []).filter((p) => p.done).length;
+  return {
+    count,
+    target: goal.target,
+    stage: stageFor(count, goal.target, bloomed),
+    parts,
+    writeUps,
+  };
+}
+
+/**
+ * Twelve thin bars, one per month, with a dashed line at the monthly pace the
+ * target needs. The same numbers are in a table for screen readers.
+ */
+const MonthBars = ({ goal }: { goal: BigGoal }) => {
+  const t = useT();
+  const locale = useLocale();
+  const months = monthlyOf(goal);
+  const pace = goal.target / 12;
+  // Scale so the pace line sits a little under halfway, unless a month beats it.
+  const top = Math.max(pace * 2.2, ...months, 1);
+  const H = 44;
+  const W = 12 * 10;
+  const y = (v: number) => H - (v / top) * H;
+  return (
+    <figure className={`plant-bars bars-${goal.id}`}>
+      <svg viewBox={`0 0 ${W} ${H + 12}`} aria-hidden="true">
+        <line className="plant-bars-base" x1="0" x2={W} y1={H} y2={H} />
+        {t.year.monthInitials.map((label, m) => {
+          const v = months[m] ?? 0;
+          const h = H - y(v);
+          return (
+            <g key={m}>
+              <title>{t.year.monthValue(t.year.months[m]!, v, goal.unit[locale])}</title>
+              {/* a wider invisible target, so the tooltip is easy to hit */}
+              <rect className="plant-bars-hit" x={m * 10} y="0" width="10" height={H + 12} />
+              {v > 0 && (
+                <path
+                  className="plant-bars-bar"
+                  d={`M${m * 10 + 2},${H} v${-(h - 2)} q0,-2 2,-2 h2 q2,0 2,2 v${h - 2} z`}
+                />
+              )}
+              <text className="plant-bars-month" x={m * 10 + 5} y={H + 10}>
+                {label}
+              </text>
+            </g>
+          );
+        })}
+        <line className="plant-bars-pace" x1="0" x2={W} y1={y(pace)} y2={y(pace)} />
+      </svg>
+      <figcaption className="sr-only">
+        <table>
+          <caption>{t.year.barsCaption(goal.title[locale])}</caption>
+          <tbody>
+            {t.year.months.map((label, m) => (
+              <tr key={label}>
+                <th scope="row">{label}</th>
+                <td>{months[m] ?? 0}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </figcaption>
+    </figure>
+  );
+};
 
 /** One stem from the soil at (x, 96), leaning by `lean` degrees, grown to `stage`. */
 const Stem = ({
@@ -225,15 +317,16 @@ const Stem = ({
 
 const PlantSvg = ({ goal }: { goal: BigGoal }) => {
   const flowers = FLOWERS[goal.id] ?? DEFAULT_FLOWER;
+  const progress = progressOf(goal);
   const stems = goal.parts
-    ? goal.parts.map((p, i) => ({
+    ? goal.parts.map((_, i) => ({
         x: 38 + i * 12,
-        lean: (i - 1) * 12,
-        stage: stageOf(p),
+        lean: (i - 1) * 7,
+        stage: progress.parts[i]!.stage,
         flower: flowers[i % flowers.length]!,
         small: true,
       }))
-    : [{ x: 50, lean: 0, stage: stageOf(goal), flower: flowers[0]!, small: false }];
+    : [{ x: 50, lean: 0, stage: progress.stage, flower: flowers[0]!, small: false }];
   return (
     <svg viewBox="0 16 100 114" className="plant-svg" aria-hidden="true">
       <g className="plant-stems">
@@ -253,7 +346,8 @@ const Plant = ({ goal }: { goal: BigGoal }) => {
   const t = useT();
   const locale = useLocale();
   const root = useRef<HTMLLIElement>(null);
-  const stage = stageOf(goal);
+  const progress = progressOf(goal);
+  const stage = progress.stage;
 
   const { contextSafe } = useGSAP(
     () => {
@@ -315,13 +409,15 @@ const Plant = ({ goal }: { goal: BigGoal }) => {
         <PlantSvg goal={goal} />
       </button>
       <h3 className="plant-title">{goal.title[locale]}</h3>
-      <p className="plant-state">
-        {goal.done
-          ? t.year.goalDone(shortDate(goal.done, locale))
-          : goal.parts
-            ? t.year.blooms(goal.parts.filter((p) => p.done).length, goal.parts.length)
-            : t.year.stages[stage]}
+      <p className="plant-count">
+        <strong>{progress.count}</strong> / {goal.target}
+        <span className="plant-unit">{goal.unit[locale]}</span>
       </p>
+      {goal.parts && (
+        <p className="plant-writeups">{t.year.writeUps(progress.writeUps, goal.parts.length)}</p>
+      )}
+      <MonthBars goal={goal} />
+      <p className="plant-state">{t.year.stages[stage]}</p>
     </li>
   );
 };
@@ -651,7 +747,7 @@ export const StampBook = () => {
 /** Goals, things to do and finished habits, done / total. */
 export function tally() {
   const items = [
-    ...BIG_GOALS.map((g) => Boolean(g.done)),
+    ...BIG_GOALS.map((g) => progressOf(g).stage === 3),
     ...WISHES.map((w) => Boolean(w.done)),
     ...HABITS.map((h) => h.done.length >= h.target),
   ];

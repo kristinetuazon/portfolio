@@ -23,6 +23,8 @@ Kakizome, Verses And Every Section Are There
     Get Element Count    .verse    ==    3
     Text Should Contain    .verses    Psalm 16:11
     Get Element Count    .plant    ==    4
+    Get Element Count    .plant-bars    ==    4
+    Text Should Contain    .garden    / 200
     Get Element Count    .sampler-row    ==    7
     Get Element Count    .noren-panel    ==    3
     # Bible study is one book a quarter
