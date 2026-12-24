@@ -2,7 +2,7 @@ import { type NextPage } from "next";
 import Head from "next/head";
 import Link from "next/link";
 import Seo from "../components/Seo";
-import { Garden, Kakizome, Sampler, StampCard, Verses, YearSkewer } from "../components/NewYear";
+import { Garden, Kakizome, Sampler, StampBook, Verses, YearSkewer } from "../components/NewYear";
 import { useLocale, useT } from "../i18n";
 import { ogImage } from "../lib/site";
 
@@ -70,7 +70,7 @@ const Year2027: NextPage = () => {
             {t.year.wishesTitle}
           </h2>
           <p className="year-sub">{t.year.wishesSub}</p>
-          <StampCard />
+          <StampBook />
         </section>
 
         <p className="year-credit">{t.year.credit}</p>

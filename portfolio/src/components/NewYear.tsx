@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useLocale, useT, type Locale } from "../i18n";
 import { gsap, reducedMotion, useGSAP } from "../lib/gsap";
@@ -139,8 +140,100 @@ const FLOWERS: Record<string, Flower[]> = {
 };
 const DEFAULT_FLOWER: Flower[] = [{ petals: "#dd8e58", middle: "#fbf6ea", count: 6 }];
 
-/** 0 seed, 1 sprout, 2 bud, 3 bloom. */
-const stageOf = (x: { stage?: number; done?: string }) => (x.done ? 3 : (x.stage ?? 0));
+const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+
+/** A goal's monthly totals; for research, the topics added together. */
+export function monthlyOf(goal: BigGoal): number[] {
+  if (!goal.parts) return goal.monthly ?? [];
+  return Array.from({ length: 12 }, (_, m) => sum(goal.parts!.map((p) => p.monthly[m] ?? 0)));
+}
+
+/** 0 seed (under 25%), 1 sprout, 2 bud (50% and up), 3 bloom. */
+const stageFor = (count: number, target: number, bloomed: boolean) => {
+  if (bloomed) return 3;
+  const pct = target ? count / target : 0;
+  return pct >= 0.5 ? 2 : pct >= 0.25 ? 1 : 0;
+};
+
+/**
+ * How far along a goal is. A plain goal blooms when it reaches its target; the
+ * research pot blooms once every topic has its write-up.
+ */
+export function progressOf(goal: BigGoal) {
+  const count = sum(monthlyOf(goal));
+  const parts = (goal.parts ?? []).map((p) => {
+    const n = sum(p.monthly);
+    return { count: n, stage: stageFor(n, p.target, Boolean(p.done)) };
+  });
+  const bloomed = goal.parts
+    ? goal.parts.every((p) => p.done)
+    : count >= goal.target && goal.target > 0;
+  const writeUps = (goal.parts ?? []).filter((p) => p.done).length;
+  return {
+    count,
+    target: goal.target,
+    stage: stageFor(count, goal.target, bloomed),
+    parts,
+    writeUps,
+  };
+}
+
+/**
+ * Twelve thin bars, one per month, with a dashed line at the monthly pace the
+ * target needs. The same numbers are in a table for screen readers.
+ */
+const MonthBars = ({ goal }: { goal: BigGoal }) => {
+  const t = useT();
+  const locale = useLocale();
+  const months = monthlyOf(goal);
+  const pace = goal.target / 12;
+  // Scale so the pace line sits a little under halfway, unless a month beats it.
+  const top = Math.max(pace * 2.2, ...months, 1);
+  const H = 44;
+  const W = 12 * 10;
+  const y = (v: number) => H - (v / top) * H;
+  return (
+    <figure className={`plant-bars bars-${goal.id}`}>
+      <svg viewBox={`0 0 ${W} ${H + 12}`} aria-hidden="true">
+        <line className="plant-bars-base" x1="0" x2={W} y1={H} y2={H} />
+        {t.year.monthInitials.map((label, m) => {
+          const v = months[m] ?? 0;
+          const h = H - y(v);
+          return (
+            <g key={m}>
+              <title>{t.year.monthValue(t.year.months[m]!, v, goal.unit[locale])}</title>
+              {/* a wider invisible target, so the tooltip is easy to hit */}
+              <rect className="plant-bars-hit" x={m * 10} y="0" width="10" height={H + 12} />
+              {v > 0 && (
+                <path
+                  className="plant-bars-bar"
+                  d={`M${m * 10 + 2},${H} v${-(h - 2)} q0,-2 2,-2 h2 q2,0 2,2 v${h - 2} z`}
+                />
+              )}
+              <text className="plant-bars-month" x={m * 10 + 5} y={H + 10}>
+                {label}
+              </text>
+            </g>
+          );
+        })}
+        <line className="plant-bars-pace" x1="0" x2={W} y1={y(pace)} y2={y(pace)} />
+      </svg>
+      <figcaption className="sr-only">
+        <table>
+          <caption>{t.year.barsCaption(goal.title[locale])}</caption>
+          <tbody>
+            {t.year.months.map((label, m) => (
+              <tr key={label}>
+                <th scope="row">{label}</th>
+                <td>{months[m] ?? 0}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </figcaption>
+    </figure>
+  );
+};
 
 /** One stem from the soil at (x, 96), leaning by `lean` degrees, grown to `stage`. */
 const Stem = ({
@@ -224,15 +317,16 @@ const Stem = ({
 
 const PlantSvg = ({ goal }: { goal: BigGoal }) => {
   const flowers = FLOWERS[goal.id] ?? DEFAULT_FLOWER;
+  const progress = progressOf(goal);
   const stems = goal.parts
-    ? goal.parts.map((p, i) => ({
+    ? goal.parts.map((_, i) => ({
         x: 38 + i * 12,
-        lean: (i - 1) * 12,
-        stage: stageOf(p),
+        lean: (i - 1) * 7,
+        stage: progress.parts[i]!.stage,
         flower: flowers[i % flowers.length]!,
         small: true,
       }))
-    : [{ x: 50, lean: 0, stage: stageOf(goal), flower: flowers[0]!, small: false }];
+    : [{ x: 50, lean: 0, stage: progress.stage, flower: flowers[0]!, small: false }];
   return (
     <svg viewBox="0 16 100 114" className="plant-svg" aria-hidden="true">
       <g className="plant-stems">
@@ -252,7 +346,8 @@ const Plant = ({ goal }: { goal: BigGoal }) => {
   const t = useT();
   const locale = useLocale();
   const root = useRef<HTMLLIElement>(null);
-  const stage = stageOf(goal);
+  const progress = progressOf(goal);
+  const stage = progress.stage;
 
   const { contextSafe } = useGSAP(
     () => {
@@ -314,22 +409,15 @@ const Plant = ({ goal }: { goal: BigGoal }) => {
         <PlantSvg goal={goal} />
       </button>
       <h3 className="plant-title">{goal.title[locale]}</h3>
-      {goal.parts && (
-        <ul className="plant-parts">
-          {goal.parts.map((p) => (
-            <li key={p.id} className={p.done ? "is-done" : undefined}>
-              <span aria-hidden="true">{p.done ? "✿" : "·"}</span> {p.title[locale]}
-            </li>
-          ))}
-        </ul>
-      )}
-      <p className="plant-state">
-        {goal.done
-          ? t.year.goalDone(shortDate(goal.done, locale))
-          : goal.parts
-            ? t.year.blooms(goal.parts.filter((p) => p.done).length, goal.parts.length)
-            : t.year.stages[stage]}
+      <p className="plant-count">
+        <strong>{progress.count}</strong> / {goal.target}
+        <span className="plant-unit">{goal.unit[locale]}</span>
       </p>
+      {goal.parts && (
+        <p className="plant-writeups">{t.year.writeUps(progress.writeUps, goal.parts.length)}</p>
+      )}
+      <MonthBars goal={goal} />
+      <p className="plant-state">{t.year.stages[stage]}</p>
     </li>
   );
 };
@@ -428,56 +516,161 @@ export const Sampler = () => {
   );
 };
 
-// --- Stamp card ---------------------------------------------------------------
+// --- Stamp book ---------------------------------------------------------------
 
-const StampSlot = ({ wish, index, seen }: { wish: Wish; index: number; seen: boolean }) => {
+/** One page for each thing, in list order. */
+const BOOK = WISHES;
+const DONE = BOOK.filter((w) => w.done).length;
+/** The cover is page 0 and the contents page 1, so thing n is on page n + 1. */
+const FIRST = 2;
+
+/** "2027-03-04" → "MAR 4 2027" / "2027. 3. 4", like an old rubber date stamp. */
+export function stampDate(iso: string, locale: Locale) {
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!y || !m || !d) return iso;
+  if (locale === "ja") return `${y}. ${m}. ${d}`;
+  const mon = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+  return `${mon[m - 1]} ${d} ${y}`;
+}
+
+const BookCover = () => {
   const t = useT();
-  const locale = useLocale();
-  // Tapping a stamp presses it again.
-  const [presses, setPresses] = useState(0);
-  const date = wish.done ? shortDate(wish.done, locale) : null;
-  const dot = wish.done
-    ? wish.done.slice(5).replace("-", ".").replace(/^0/, "").replace(".0", ".")
-    : "";
   return (
-    <li className={wish.done ? "stamp-slot is-done" : "stamp-slot"}>
-      <button
-        type="button"
-        className={`stamp-circle dango-${index % 3}`}
-        aria-label={`${wish.title[locale]}: ${date ? t.year.stampDone(date) : t.year.stampOpen}`}
-        onClick={() => setPresses((n) => n + 1)}
-      >
-        <span className="stamp-number" aria-hidden="true">
-          {index + 1}
+    <>
+      <div className="book-page book-cover">
+        <span className="book-cover-dango" aria-hidden="true">
+          <i />
+          <i />
+          <i />
         </span>
-        {wish.done ? (
-          <span
-            key={presses}
-            className={seen ? "stamp-hanko is-pressed" : "stamp-hanko"}
-            style={{ animationDelay: presses ? "0s" : `${0.3 + index * 0.18}s` }}
-            aria-hidden="true"
-          >
-            <span className="stamp-hanko-kanji">済</span>
-            <span className="stamp-hanko-date">{dot}</span>
-          </span>
-        ) : (
-          <span className="stamp-ghost" aria-hidden="true">
-            済
-          </span>
-        )}
-      </button>
-      <p className="stamp-label">{wish.title[locale]}</p>
-      {wish.note && <p className="stamp-note">{wish.note[locale]}</p>}
-    </li>
+        <p className="book-cover-year">{YEAR}</p>
+        <h3 className="book-cover-title">{t.year.coverTitle}</h3>
+      </div>
+      <div className="book-page book-right">
+        <p className="book-intro">{t.year.bookIntro}</p>
+        <p className="book-tag">{t.year.cardCount(DONE, BOOK.length)}</p>
+      </div>
+    </>
   );
 };
 
-export const StampCard = () => {
+const BookSpread = ({ wish, n }: { wish: Wish; n: number }) => {
   const t = useT();
-  const [ref, seen] = useSeen<HTMLDivElement>();
-  const done = WISHES.filter((w) => w.done).length;
+  const locale = useLocale();
+  const date = wish.done ? shortDate(wish.done, locale) : null;
   return (
-    <div ref={ref} className="stamp-card">
+    <>
+      <div className={wish.done ? "book-page is-done" : "book-page"}>
+        <p className="book-tag">{t.year.pageNo(n)}</p>
+        <h3 className="book-page-title">{wish.title[locale]}</h3>
+        <span className={`stamp-circle book-stamp dango-${(n - 1) % 3}`} aria-hidden="true">
+          {wish.done ? (
+            <span className="stamp-hanko is-pressed">
+              <span className="stamp-hanko-kanji">済</span>
+            </span>
+          ) : (
+            <span className="stamp-ghost">済</span>
+          )}
+        </span>
+        {wish.done ? (
+          <p className="date-stamp">
+            <span className="sr-only">{t.year.stampDone(date ?? "")}</span>
+            <span aria-hidden="true">{stampDate(wish.done, locale)}</span>
+          </p>
+        ) : (
+          <p className="book-date">{t.year.stampOpen}</p>
+        )}
+      </div>
+      <div className="book-page book-right">
+        {wish.photo ? (
+          <figure className="book-photo">
+            <span className="book-photo-img">
+              <Image
+                src={wish.photo.src}
+                alt={wish.photo.alt[locale]}
+                fill
+                sizes="(min-width: 768px) 16rem, 80vw"
+                className="object-cover"
+              />
+            </span>
+          </figure>
+        ) : (
+          <div className="book-photo is-empty" aria-hidden="true">
+            {t.year.photoEmpty}
+          </div>
+        )}
+        <p className={wish.entry ? "book-entry" : "book-entry is-empty"}>
+          {wish.entry ? wish.entry[locale] : t.year.entryEmpty}
+        </p>
+      </div>
+    </>
+  );
+};
+
+/** A bird's-eye view of all 27, split across the two pages. Each line jumps to its page. */
+const BookContents = ({ onOpen }: { onOpen: (n: number) => void }) => {
+  const t = useT();
+  const locale = useLocale();
+  const half = Math.ceil(BOOK.length / 2);
+  const column = (from: number, to: number) => (
+    <ol className="book-toc" start={from + 1}>
+      {BOOK.slice(from, to).map((w, i) => {
+        const n = from + i + 1;
+        return (
+          <li key={w.id}>
+            <button
+              type="button"
+              className={w.done ? "book-toc-line is-done" : "book-toc-line"}
+              onClick={() => onOpen(n)}
+            >
+              <span className={`book-toc-dango dango-${(n - 1) % 3}`} aria-hidden="true" />
+              <span className="book-toc-n">{n}</span>
+              <span className="book-toc-title">{w.title[locale]}</span>
+              <span className="sr-only">
+                {w.done ? t.year.stampDone(shortDate(w.done, locale)) : t.year.stampOpen}
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ol>
+  );
+  return (
+    <>
+      <div className="book-page book-page-toc">
+        <p className="book-tag">{t.year.contents}</p>
+        {column(0, half)}
+      </div>
+      <div className="book-page book-page-toc">
+        <p className="book-tag" aria-hidden="true">
+          &nbsp;
+        </p>
+        {column(half, BOOK.length)}
+      </div>
+    </>
+  );
+};
+
+export const StampBook = () => {
+  const t = useT();
+  // Page 0 is the cover, page 1 the contents, then one page per thing.
+  const [page, setPage] = useState(0);
+  const [turn, setTurn] = useState<"next" | "prev" | null>(null);
+  const swipeFrom = useRef<number | null>(null);
+  const last = BOOK.length + FIRST - 1;
+
+  const go = (to: number) => {
+    const next = Math.max(0, Math.min(last, to));
+    if (next === page) return;
+    setTurn(next > page ? "next" : "prev");
+    setPage(next);
+  };
+
+  const n = page - FIRST + 1;
+  const wish = page >= FIRST ? BOOK[n - 1] : undefined;
+
+  return (
+    <div className="stamp-card stamp-book">
       {/* the shop's noren curtain: だ・ん・ご */}
       <div className="noren" aria-hidden="true">
         {["だ", "ん", "ご"].map((k) => (
@@ -487,14 +680,64 @@ export const StampCard = () => {
         ))}
       </div>
       <div className="stamp-card-head">
-        <span className="stamp-card-title">{t.year.cardTitle}</span>
-        <span className="stamp-card-count">{t.year.cardCount(done, WISHES.length)}</span>
+        <span className="stamp-card-title">{t.year.bookTitle}</span>
+        <span className="stamp-card-count">{t.year.cardCount(DONE, BOOK.length)}</span>
       </div>
-      <ol className="stamp-grid">
-        {WISHES.map((w, i) => (
-          <StampSlot key={w.id} wish={w} index={i} seen={seen} />
-        ))}
-      </ol>
+      <div
+        className="book"
+        role="group"
+        aria-label={t.year.bookTitle}
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") go(page + 1);
+          if (e.key === "ArrowLeft") go(page - 1);
+        }}
+        onPointerDown={(e) => {
+          swipeFrom.current = e.clientX;
+        }}
+        onPointerUp={(e) => {
+          const from = swipeFrom.current;
+          swipeFrom.current = null;
+          if (from === null) return;
+          const dx = e.clientX - from;
+          if (Math.abs(dx) > 50) go(dx < 0 ? page + 1 : page - 1);
+        }}
+      >
+        <div
+          key={page}
+          className={turn ? `book-spread turn-${turn}` : "book-spread"}
+          aria-live="polite"
+        >
+          {wish ? (
+            <BookSpread wish={wish} n={n} />
+          ) : page === 1 ? (
+            <BookContents onOpen={(to) => go(to + FIRST - 1)} />
+          ) : (
+            <BookCover />
+          )}
+        </div>
+      </div>
+      <div className="book-nav">
+        <button
+          type="button"
+          onClick={() => go(page - 1)}
+          disabled={page === 0}
+          aria-label={t.year.prevPage}
+        >
+          ‹
+        </button>
+        <span className="book-page-no">
+          {page === 0 ? t.year.cover : page === 1 ? t.year.contents : t.year.pageOf(n, BOOK.length)}
+        </span>
+        <button
+          type="button"
+          onClick={() => go(page + 1)}
+          disabled={page === last}
+          aria-label={t.year.nextPage}
+        >
+          ›
+        </button>
+      </div>
     </div>
   );
 };
@@ -504,7 +747,7 @@ export const StampCard = () => {
 /** Goals, things to do and finished habits, done / total. */
 export function tally() {
   const items = [
-    ...BIG_GOALS.map((g) => Boolean(g.done)),
+    ...BIG_GOALS.map((g) => progressOf(g).stage === 3),
     ...WISHES.map((w) => Boolean(w.done)),
     ...HABITS.map((h) => h.done.length >= h.target),
   ];
